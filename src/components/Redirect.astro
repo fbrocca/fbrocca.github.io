@@ -1,0 +1,22 @@
+---
+// A page that has moved. Kept so old links and bookmarks still work.
+interface Props {
+  to: string;
+  title: string;
+}
+const { to, title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title}, Fabio Brocca`}</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${to}`} />
+    <link rel="canonical" href={new URL(to, Astro.site)} />
+  </head>
+  <body>
+    <p>This page has moved. <a href={to}>{`Continue to ${title}`}</a></p>
+  </body>
+</html>

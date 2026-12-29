@@ -18,6 +18,10 @@ export interface MediaItem {
   href?: string;
   external: boolean;
   links: { label: string; url: string }[];
+  /** shown large on the home page, with its video */
+  featured?: boolean;
+  /** YouTube video id, if there is a recording */
+  youtube?: string;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -56,6 +60,8 @@ export async function getMedia(): Promise<MediaItem[]> {
       href: links[0]?.url,
       external: true,
       links,
+      featured: 'featured' in m && !!m.featured,
+      youtube: 'youtube' in m ? String(m.youtube) : undefined,
     };
   });
 

@@ -1,17 +1,4 @@
 ---
-// /blog/ moved to /media/. Kept so old links still work.
-const target = '/media/';
+import Redirect from '../../components/Redirect.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Media, Fabio Brocca</title>
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={new URL(target, Astro.site)} />
-  </head>
-  <body>
-    <p>My writing now lives on the <a href={target}>Media page</a>.</p>
-  </body>
-</html>
+<Redirect to="/#media" title="Media" />

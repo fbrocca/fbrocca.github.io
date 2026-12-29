@@ -5,10 +5,14 @@ import PixelPortrait from '../components/PixelPortrait.astro';
 import projects from '../data/projects.json';
 import { getMedia } from '../lib/media';
 
-const media = (await getMedia()).slice(0, 4);
+const media = await getMedia();
+const feature = media.find((m) => m.featured && m.youtube);
+const rest = media.filter((m) => m !== feature);
 
+// Each job is tied to a port on the route strip by `id`.
 const jobs = [
   {
+    id: 'job-xeneta',
     when: '2024 to present',
     company: 'Xeneta',
     title: 'Chief Product Officer',
@@ -19,6 +23,7 @@ const jobs = [
     ],
   },
   {
+    id: 'job-amazon',
     when: '2020 to 2024',
     company: 'Amazon',
     title: 'Head of Product, Global Transportation Technology',
@@ -29,6 +34,7 @@ const jobs = [
     ],
   },
   {
+    id: 'job-msc',
     when: '2013 to 2020',
     company: 'MSC',
     title: 'Director of Business Transformation',
@@ -39,6 +45,13 @@ const jobs = [
       { head: 'First: the export desk', text: 'Where I started. I built and led a 17-person export team and founded the MSC Academy, a leadership program that spread to six agencies.' },
     ],
   },
+];
+
+const ports = [
+  { city: 'Padua', code: 'IT PDA', note: 'Engineering, 2012' },
+  { city: 'Charleston', code: 'US CHS', note: 'MSC, 2013', job: 'job-msc' },
+  { city: 'Seattle', code: 'US SEA', note: 'Amazon, 2020', job: 'job-amazon' },
+  { city: 'Oslo', code: 'NO OSL', note: 'Xeneta, 2024', job: 'job-xeneta' },
 ];
 ---
 <Base
@@ -55,7 +68,8 @@ const jobs = [
       </div>
     </div>
 
-    <p>I build products for the people who move the world’s freight. At <a href="https://www.xeneta.com" rel="noopener">Xeneta</a>, the largest ocean and air freight rate intelligence platform, I lead a team of 40+. ARR is growing more than 30% a year, and we shipped the first agentic AI in freight procurement.</p>
+    <p class="lede">I build products for the people who move the world’s freight.</p>
+    <p>At <a href="https://www.xeneta.com" rel="noopener">Xeneta</a>, the largest ocean and air freight rate intelligence platform, I lead a team of 40+. ARR is growing more than 30% a year, and we shipped the first agentic AI in freight procurement.</p>
     <p>Before that I ran product for Amazon’s global transportation technology, and before that I spent seven years at MSC, where I started on the export desk and ended up leading business transformation.</p>
     <p>I’m Italian and live in Mount Pleasant, South Carolina. I teach at the College of Charleston, advise a couple of companies, and once founded, ran and sold a lightsaber company.</p>
 
@@ -64,20 +78,28 @@ const jobs = [
       <li><a href="mailto:fabio@inperaco.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/fabiobrocca/" rel="noopener">LinkedIn</a></li>
     </ul>
-
-    <ol class="route" aria-label="Where I have worked from">
-      <li><b>Padua</b><code title="UN/LOCODE">IT PDA</code><span>Engineering, 2012</span></li>
-      <li><b>Charleston</b><code title="UN/LOCODE">US CHS</code><span>MSC, 2013</span></li>
-      <li><b>Seattle</b><code title="UN/LOCODE">US SEA</code><span>Amazon, 2020</span></li>
-      <li><b>Oslo</b><code title="UN/LOCODE">NO OSL</code><span>Xeneta, 2024</span></li>
-    </ol>
   </section>
 
   <section class="block" id="work">
     <h2>Work</h2>
+
+    <ol class="route" aria-label="The route so far. Each port opens the job below.">
+      {ports.map((p) => (
+        <li>
+          {p.job ? (
+            <a href={`#${p.job}`} data-job={p.job} aria-controls={p.job} aria-expanded="false">
+              <b>{p.city}</b><code title="UN/LOCODE">{p.code}</code><span>{p.note}</span>
+            </a>
+          ) : (
+            <div><b>{p.city}</b><code title="UN/LOCODE">{p.code}</code><span>{p.note}</span></div>
+          )}
+        </li>
+      ))}
+    </ol>
+
     <div class="jobs">
       {jobs.map((j) => (
-        <details>
+        <details id={j.id} name="job">
           <summary>
             <span class="when">{j.when}</span>
             <div>
@@ -102,8 +124,32 @@ const jobs = [
 
   <section class="block" id="media">
     <h2>Media</h2>
+
+    {feature && (
+      <div class="feature">
+        <a
+          class="video"
+          href={`https://www.youtube.com/watch?v=${feature.youtube}`}
+          data-yt={feature.youtube}
+          rel="noopener"
+          aria-label={`Play ${feature.title}`}
+        >
+          <img src={`https://i.ytimg.com/vi/${feature.youtube}/maxresdefault.jpg`} alt="" width="720" height="720" loading="lazy" />
+          <i class="play" aria-hidden="true"></i>
+        </a>
+        <div>
+          <p class="soft">{feature.kind}, {feature.dateLabel}</p>
+          <h3>{feature.title}</h3>
+          <p class="soft">{feature.source}</p>
+          <ul class="links">
+            {feature.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    )}
+
     <ul class="rows">
-      {media.map((m) => (
+      {rest.map((m) => (
         <li>
           <span class="when">{m.dateLabel}</span>
           <div>
@@ -115,15 +161,14 @@ const jobs = [
         </li>
       ))}
     </ul>
-    <p class="more"><a href="/media/">All media</a></p>
   </section>
 
   <section class="block" id="projects">
     <h2>Projects</h2>
-    <ul class="rows">
-      {projects.slice(0, 3).map((p) => (
+    <p>Things I build for fun, mostly on weekends.</p>
+    <ul class="rows plain" style="margin-top:16px">
+      {projects.map((p) => (
         <li>
-          <span class="when">{p.year}</span>
           <div>
             <a href={Object.values(p.links)[0]}>{p.name}</a>
             <p>{p.summary}</p>
@@ -131,11 +176,60 @@ const jobs = [
         </li>
       ))}
     </ul>
-    <p class="more"><a href="/projects/">All projects</a></p>
+    <p class="more">I also keep a list of <a href="/books/">books I recommend</a>.</p>
   </section>
 
   <section class="block" id="contact">
     <h2>Contact</h2>
-    <p>If you’re building something in freight or supply chain, hiring, or planning a conference, write to me at <a href="mailto:fabio@inperaco.com">fabio@inperaco.com</a>. I work in English and Italian.</p>
+    <p>If you’re building something in freight or supply chain, hiring, or planning a conference, write to me. I work in English and Italian.</p>
+    <a class="mail" href="mailto:fabio@inperaco.com">fabio@inperaco.com</a>
   </section>
 </Base>
+
+<script>
+  // The route strip drives the Work rows: a port opens its job, and the open
+  // job lights its port. Without this script the ports are plain anchors.
+  const ports = [...document.querySelectorAll<HTMLAnchorElement>('.route a[data-job]')];
+  const jobOf = (a: HTMLAnchorElement) => document.getElementById(a.dataset.job!) as HTMLDetailsElement | null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sync = () =>
+    ports.forEach((a) => {
+      const open = !!jobOf(a)?.open;
+      a.parentElement!.classList.toggle('on', open);
+      a.setAttribute('aria-expanded', String(open));
+    });
+
+  ports.forEach((a) => {
+    const job = jobOf(a);
+    if (!job) return;
+    job.addEventListener('toggle', sync);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      job.open = !job.open;
+      if (job.open) job.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
+
+  // a link straight to a job (/#job-amazon) arrives with it open
+  const linked = location.hash && document.querySelector<HTMLDetailsElement>(`.jobs details${location.hash}`);
+  if (linked) linked.open = true;
+  sync();
+
+  // The featured video loads YouTube only when played.
+  document.querySelectorAll<HTMLAnchorElement>('.video[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = a.getAttribute('aria-label') ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'video playing';
+      box.append(frame);
+      a.replaceWith(box);
+      frame.focus();
+    });
+  });
+</script>

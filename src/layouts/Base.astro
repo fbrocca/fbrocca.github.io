@@ -5,18 +5,19 @@ interface Props {
   title: string;
   description: string;
   /** which nav item is the current page */
-  current?: 'home' | 'resume' | 'media' | 'projects' | 'books' | 'contact';
+  current?: 'home' | 'resume' | 'books' | 'media';
   ogType?: 'website' | 'article';
 }
 const { title, description, current, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const nav = [
-  { key: 'resume', label: 'Resume', href: '/resume/' },
-  { key: 'media', label: 'Media', href: '/media/' },
-  { key: 'projects', label: 'Projects', href: '/projects/' },
+  // Work, Media and Projects are sections of the home page
+  { key: 'work', label: 'Work', href: '/#work' },
+  { key: 'media', label: 'Media', href: '/#media' },
+  { key: 'projects', label: 'Projects', href: '/#projects' },
   { key: 'books', label: 'Books', href: '/books/' },
-  { key: 'contact', label: 'Contact', href: '/contact/' },
+  { key: 'resume', label: 'Resume', href: '/resume/' },
 ];
 ---
 <!doctype html>
@@ -33,7 +34,10 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>

@@ -13,42 +13,46 @@ interface Props {
 const { src, size = 72, pixelated = false, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
 
 const colours: Record<string, string> = {
-  H: '#2b1d14', // hair
-  h: '#4a3324', // hair, lit
-  B: '#2b1d14', // brows
-  S: '#e8b990', // skin
-  s: '#d39c74', // skin, shaded
+  H: '#1c1512', // hair, swept back
+  h: '#3b2f2b', // hair, lit
+  f: '#4a3d38', // faded sides
+  B: '#1c1512', // brows
+  D: '#241a17', // beard
+  S: '#e3a981', // skin
+  s: '#cb8d66', // skin, shaded
   E: '#14212b', // eyes
-  M: '#a2503f', // mouth
+  T: '#ffffff', // smile
+  M: '#8f3f38', // lower lip
   W: '#ffffff', // shirt
-  J: '#1d3c9a', // jacket
+  J: '#6d2a35', // jacket
+  j: '#521f28', // lapel
 };
 
 const rows = [
   '........................',
-  '........HHHHHHHH........',
-  '......HHHHHHHHHHHH......',
-  '.....HHHhhHHHHHHHHH.....',
-  '....HHHhHHHHHHHHHHHH....',
-  '....HHHHHHHHHHHHHHHH....',
-  '....HHHSSSSSSSSSSHHH....',
-  '....HHSSSSSSSSSSSSHH....',
-  '....HSSSSSSSSSSSSSSH....',
-  '....HSBBBBSSSSBBBBSH....',
-  '...sSSSSSSSSSSSSSSSSs...',
-  '...sSSSEESSSSSSEESSSs...',
-  '...sSSSEESSSSSSEESSSs...',
-  '....SSSSSSSssSSSSSSS....',
-  '....SSSSSSSssSSSSSSS....',
-  '....SSSSSSssssSSSSSS....',
-  '.....SSSSSSSSSSSSSS.....',
-  '.....SSSSMMMMMMSSSS.....',
-  '......SSSSSSSSSSSS......',
-  '.......SSSSSSSSSS.......',
-  '.........ssssss.........',
-  '....JJJJJWssssWJJJJJ....',
-  '..JJJJJJJJWssWJJJJJJJJ..',
-  '.JJJJJJJJJJWWJJJJJJJJJJ.',
+  '.........HHHHHHH........',
+  '.......HHHHhhHHHHH......',
+  '......HHHhhHHHHHHHH.....',
+  '.....HHHhHHHHHHHHHHH....',
+  '.....HHHHHHHHHHHHHHH....',
+  '.....fHHSSSSSSSSSHHf....',
+  '.....fHSSSSSSSSSSSHf....',
+  '.....fSBBBSSSSSBBBSf....',
+  '.....fSSSSSSSSSSSSSf....',
+  '.....sSSEESSSSSEESSs....',
+  '.....sSSSSSSsSSSSSSs....',
+  '......DDSSSSsSSSSDD.....',
+  '......DDDSDDDDDSDDD.....',
+  '......DDDTTTTTTTDDD.....',
+  '......DDDDMMMMMDDDD.....',
+  '......DDDDDDDDDDDDD.....',
+  '.......DDDDDDDDDDD......',
+  '........DDDDDDDDD.......',
+  '.........DDDDDDD........',
+  '.....JJJWWWsssWWWJJJ....',
+  '...JJJJJJWWsssWWJJJJJJ..',
+  '.JJJJJJJJJWWWWWJJJJJJJJ.',
+  'JJJJJJJJJJjWWWjJJJJJJJJJ',
 ];
 const N = rows.length;
 if (rows.some((r) => r.length !== N)) throw new Error('PixelPortrait: every row must be ' + N + ' characters');

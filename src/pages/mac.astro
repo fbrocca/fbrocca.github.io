@@ -1,0 +1,576 @@
+---
+// Easter egg: a small, self-contained version of the System 7 desktop that
+// used to be the whole site. Shares nothing with the rest of the site except
+// the font. ChicagoFLF by Robin Casady, a freeware Chicago recreation.
+const links = [
+  { label: 'Resume', href: '/resume/' },
+  { label: 'Media', href: '/media/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Books', href: '/books/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+<!doctype html>
+<html lang="en" data-scheme="color">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fabio HD</title>
+    <meta name="description" content="This site used to be a Macintosh. A small piece of it still is." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/ChicagoFLF.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Before first paint: saved colour scheme, and the boot screen once per session.
+      try {
+        if (localStorage.getItem('fb-scheme') === '1bit') document.documentElement.removeAttribute('data-scheme');
+        if (!sessionStorage.getItem('fb-booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('booting');
+        }
+      } catch (e) { /* storage blocked: colour, no boot screen */ }
+    </script>
+    <style is:global>
+      @font-face {
+        font-family: 'Chicago';
+        src: url('/fonts/ChicagoFLF.woff2') format('woff2');
+        font-display: block;
+      }
+      :root {
+        --chicago: 'Chicago', 'Charcoal', system-ui, sans-serif;
+        --geneva: 'Geneva', 'Helvetica Neue', 'Liberation Sans', Arial, sans-serif;
+        --hl: #000;
+        --plat: #fff;
+        --stripe: #000;
+        --pat-a: #e9e9e9;
+        --pat-b: #fff;
+      }
+      html[data-scheme='color'] {
+        --hl: #30569e;
+        --plat: #dedeea;
+        --stripe: #9494bc;
+        --pat-a: #aecbcb;
+        --pat-b: #c2d9d9;
+        --c-body: #e9dbb9;
+        --c-screen: #bfd8f2;
+        --c-line: #33569c;
+        --c-trash: #d9d9e0;
+        --c-back: #f2dfa7;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--geneva); font-size: 13px; line-height: 1.6; color: #000; }
+      h1, h2, p { margin: 0; font-weight: normal; }
+      button { font: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--hl); outline-offset: 2px; }
+      .win:focus { outline: 0; }
+
+      .screen {
+        position: relative;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 480px;
+        overflow: hidden;
+      }
+      .screen, .boot {
+        background: conic-gradient(var(--pat-a) 25%, var(--pat-b) 0 50%, var(--pat-a) 0 75%, var(--pat-b) 0) 0 0 / 4px 4px;
+      }
+      .screen.plain { background: var(--pat-b); }
+
+      /* menu bar */
+      .menubar {
+        position: sticky;
+        top: 0;
+        z-index: 5000;
+        height: 26px;
+        display: flex;
+        background: #fff;
+        border-bottom: 2px solid #000;
+        font-family: var(--chicago);
+        font-size: 14px;
+        line-height: 1.5;
+        user-select: none;
+      }
+      .mgroup { position: relative; display: flex; }
+      .mtitle { border: 0; background: none; padding: 0 13px; cursor: default; }
+      html[data-scheme='color'] .logo {
+        background-image: linear-gradient(180deg, #61bb46 0 20%, #fdb827 20% 40%, #f5821f 40% 55%, #e03a3e 55% 70%, #963d97 70% 85%, #009ddc 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .menubar .mtitle:hover, .menubar .mtitle[aria-expanded='true'] {
+        background: var(--hl);
+        color: #fff;
+      }
+      .mtitle:focus-visible { outline-offset: -3px; }
+      .clock { margin-left: auto; padding: 0 12px; font-size: 13px; line-height: 24px; }
+      .menu {
+        position: absolute;
+        top: 24px;
+        left: 0;
+        min-width: 200px;
+        padding: 2px 0;
+        background: #fff;
+        border: 1px solid #000;
+        box-shadow: 2px 2px 0 #000;
+      }
+      .menu[hidden], .win[hidden] { display: none; }
+      .mi {
+        display: block;
+        width: 100%;
+        padding: 4px 14px;
+        border: 0;
+        background: none;
+        color: #000;
+        text-align: left;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: default;
+      }
+      .mi:hover, .mi:focus-visible { background: var(--hl); color: #fff; outline: 0; }
+      .menu hr { border: 0; border-top: 1px solid #bbb; margin: 3px 0; }
+
+      /* desktop icons */
+      .icons {
+        position: absolute;
+        top: 44px;
+        right: 16px;
+        bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .icons .last { margin-top: auto; }
+      .dicon {
+        width: 100px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #000;
+        text-align: center;
+        text-decoration: none;
+        cursor: default;
+        user-select: none;
+      }
+      .dicon svg { display: block; margin: 0 auto 4px; }
+      .dicon span {
+        display: inline-block;
+        padding: 0 3px;
+        background: #fff;
+        font-family: var(--chicago);
+        font-size: 12.5px;
+        line-height: 1.25;
+      }
+      .dicon:hover span, .dicon:focus-visible span { background: var(--hl); color: #fff; }
+
+      /* windows */
+      .win {
+        position: absolute;
+        z-index: 10;
+        max-width: calc(100% - 12px);
+        background: #fff;
+        border: 1px solid #000;
+        box-shadow: 1px 1px 0 #000, 2px 2px 0 #000;
+      }
+      #win-about { left: calc(50% - 210px); top: 90px; width: 420px; }
+      #win-readme { left: 60px; top: 60px; width: 380px; }
+      #win-trash { left: calc(50% - 130px); top: 230px; width: 430px; }
+      .titlebar {
+        position: relative;
+        height: 23px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #000;
+        background: var(--plat);
+        color: #555;
+        font-family: var(--chicago);
+        font-size: 13.5px;
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+      }
+      .titlebar:active { cursor: grabbing; }
+      .win.active .titlebar { color: #000; }
+      .win.active .titlebar::before {
+        content: '';
+        position: absolute;
+        inset: 3px 4px;
+        background: repeating-linear-gradient(180deg, var(--stripe) 0 1px, transparent 1px 3px);
+      }
+      .titlebar h2 { position: relative; padding: 0 8px; background: var(--plat); font-size: inherit; line-height: 1.4; }
+      .close {
+        position: absolute;
+        z-index: 1;
+        left: 8px;
+        top: 4px;
+        width: 14px;
+        height: 14px;
+        padding: 0;
+        border: 1px solid #000;
+        background: var(--plat);
+        cursor: pointer;
+      }
+      .close::after { content: ''; position: absolute; inset: -9px; } /* larger tap target */
+      .close:active { background: #000; }
+      .wbody { padding: 14px 16px 16px; }
+      .wbody p + p { margin-top: 0.8em; }
+
+      .btn {
+        display: block;
+        padding: 6px 18px;
+        border: 1.5px solid #000;
+        border-radius: 7px;
+        background: #fff;
+        color: #000;
+        font-family: var(--chicago);
+        font-size: 13.5px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover, .btn:active { background: var(--hl); color: #fff; }
+      .btn.default { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px #000; }
+
+      .about-top { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; font-size: 12px; }
+      .about-top h1 { font-family: var(--chicago); font-size: 19px; }
+      .lede { border-top: 1px solid #000; padding-top: 12px; }
+      .links { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+      .links .default { grid-column: 1 / -1; margin: 3px; }
+      .readme { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; }
+      .readme .btn { margin: 18px 3px 3px; }
+
+      .fstatus { padding: 3px 12px; border-bottom: 1px solid #000; font-size: 11.5px; }
+      .flist { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      .flist th { padding: 4px 12px; border-bottom: 1px solid #000; font-weight: normal; font-style: italic; text-align: left; }
+      .flist td { padding: 4px 12px; }
+      .flist td:first-child { font-family: var(--chicago); }
+
+      /* system alert */
+      .alert {
+        width: min(420px, calc(100vw - 32px));
+        padding: 20px;
+        border: 2px solid #000;
+        background: #fff;
+        color: #000;
+        box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px #000, 2px 2px 0 #000;
+      }
+      .alert::backdrop { background: transparent; }
+      .alert .btn { margin: 16px 3px 3px auto; }
+
+      /* boot screen */
+      .boot { display: none; position: fixed; inset: 0; z-index: 9000; place-items: center; }
+      .booting .boot { display: grid; }
+      .boot p {
+        display: none;
+        padding: 16px 42px;
+        border: 2px solid #000;
+        border-radius: 10px;
+        background: #fff;
+        font-family: var(--chicago);
+        font-size: 22px;
+      }
+      .boot.phase2 svg { display: none; }
+      .boot.phase2 p { display: block; }
+
+      /* phones: icons in a row, windows stacked in the page */
+      @media (max-width: 720px) {
+        .screen { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; padding-bottom: 24px; }
+        .icons { position: static; flex-direction: row; justify-content: space-between; gap: 4px; padding: 14px 8px 4px; }
+        .icons .last { margin-top: 0; }
+        .dicon { width: 80px; }
+        #win-about, #win-readme, #win-trash { position: static; width: auto; max-width: none; margin: 14px 10px 0; scroll-margin-top: 36px; }
+        .titlebar { cursor: default; touch-action: auto; }
+        .flist th, .flist td { padding-inline: 8px; }
+        .mi { padding-block: 8px; }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="happy-mac" viewBox="0 0 30 40" shape-rendering="crispEdges">
+        <rect x="1" y="1" width="28" height="34" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2" />
+        <rect x="5" y="5" width="20" height="16" fill="var(--c-screen,#fff)" stroke="#000" stroke-width="2" />
+        <path d="M11 9h2v4h-2z M17 9h2v4h-2z M14 12h2v3h-2z M10 16h2v2h-2z M12 17h6v2h-6z M18 16h2v2h-2z" />
+        <rect x="5" y="26" width="12" height="3" fill="#fff" stroke="#000" stroke-width="1.5" />
+        <rect x="21" y="26" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1.5" />
+        <rect x="1" y="35" width="28" height="4" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2" />
+      </symbol>
+    </svg>
+
+    <div class="boot" id="boot" aria-hidden="true">
+      <svg width="90" height="120"><use href="#happy-mac" /></svg>
+      <p>Welcome to Fabio.</p>
+    </div>
+
+    <div class="screen" id="screen">
+      <nav class="menubar" aria-label="Menu bar">
+        <div class="mgroup">
+          <button class="mtitle logo" type="button" aria-label="Fabio menu" aria-expanded="false" aria-controls="m-fb">⌘</button>
+          <div class="menu" id="m-fb" hidden>
+            <button class="mi" type="button" data-open="win-about">About Fabio…</button>
+            <button class="mi" type="button" data-open="win-readme">Read Me</button>
+            <hr />
+            <a class="mi" href="/">Back to the site</a>
+          </div>
+        </div>
+        <div class="mgroup">
+          <button class="mtitle" type="button" aria-expanded="false" aria-controls="m-go">Go</button>
+          <div class="menu" id="m-go" hidden>
+            <a class="mi" href="/">Back to the site</a>
+            <hr />
+            {links.map((l) => <a class="mi" href={l.href}>{l.label}</a>)}
+          </div>
+        </div>
+        <div class="mgroup">
+          <button class="mtitle" type="button" aria-expanded="false" aria-controls="m-special">Special</button>
+          <div class="menu" id="m-special" hidden>
+            <button class="mi" type="button" data-act="cleanup">Clean Up Windows</button>
+            <button class="mi" type="button" data-act="pattern">Toggle Desktop Pattern</button>
+            <button class="mi" type="button" data-act="scheme" id="mi-scheme">Black &amp; White</button>
+            <button class="mi" type="button" data-act="emptytrash">Empty Trash…</button>
+            <hr />
+            <button class="mi" type="button" data-act="restart">Restart</button>
+            <button class="mi" type="button" data-act="shutdown">Shut Down</button>
+          </div>
+        </div>
+        <span class="clock" id="clock"></span>
+      </nav>
+
+      <div class="icons">
+        <button class="dicon" type="button" data-open="win-about">
+          <svg width="30" height="40" aria-hidden="true"><use href="#happy-mac" /></svg>
+          <span>Fabio HD</span>
+        </button>
+        <button class="dicon" type="button" data-open="win-readme">
+          <svg width="30" height="40" viewBox="0 0 26 34" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M2 1h16l6 6v26H2z M18 1v6h6" fill="#fff" stroke="#000" stroke-width="2" />
+            <path d="M6 13h14 M6 17h14 M6 21h14 M6 25h9" stroke="var(--c-line,#000)" stroke-width="1.6" />
+          </svg>
+          <span>Read Me</span>
+        </button>
+        <a class="dicon" href="/">
+          <svg width="36" height="40" viewBox="0 0 32 34" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M14 4L2 17l12 13v-8h16V12H14z" fill="var(--c-back,#fff)" stroke="#000" stroke-width="2" />
+          </svg>
+          <span>Back to the site</span>
+        </a>
+        <button class="dicon last" type="button" data-open="win-trash">
+          <svg width="28" height="40" viewBox="0 0 24 34" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M8 1h8v3H8z M2 4h20v3H2z M4 7h16l-1.5 26h-13z" fill="var(--c-trash,#fff)" stroke="#000" stroke-width="1.8" />
+            <path d="M9 11v18 M12 11v18 M15 11v18" stroke="#000" stroke-width="1.6" />
+          </svg>
+          <span>Trash</span>
+        </button>
+      </div>
+
+      <main>
+        <section class="win active" id="win-about" aria-labelledby="t-about" tabindex="-1">
+          <div class="titlebar">
+            <button class="close" type="button" aria-label="Close About Fabio"></button>
+            <h2 id="t-about">About Fabio</h2>
+          </div>
+          <div class="wbody">
+            <div class="about-top">
+              <svg width="52" height="68" aria-hidden="true"><use href="#happy-mac" /></svg>
+              <div>
+                <h1>Fabio Brocca</h1>
+                <div>System Software: Chief Product Officer</div>
+                <div>© Fabio Brocca 2011 to 2026</div>
+              </div>
+            </div>
+            <p class="lede">
+              C-level executive with 15+ years building data-driven AI platforms in
+              freight, logistics, and supply chain.
+            </p>
+            <div class="links">
+              <a class="btn" href="/resume/">Resume</a>
+              <a class="btn" href="/media/">Media</a>
+              <a class="btn default" href="/">Back to the site</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="win" id="win-readme" aria-labelledby="t-readme" tabindex="-1" hidden>
+          <div class="titlebar">
+            <button class="close" type="button" aria-label="Close Read Me"></button>
+            <h2 id="t-readme">Read Me</h2>
+          </div>
+          <div class="wbody readme">
+            <p>For a while, this whole website was a Macintosh running something close to System 7.</p>
+            <p>It had windows for everything, and two games. It was fun, and not the quickest way to find a resume.</p>
+            <p>The new site is simpler. This corner stays because I like it. Drag the windows around, or try Special, Black &amp; White.</p>
+            <a class="btn default" href="/">Back to the site</a>
+          </div>
+        </section>
+
+        <section class="win" id="win-trash" aria-labelledby="t-trash" tabindex="-1" hidden>
+          <div class="titlebar">
+            <button class="close" type="button" aria-label="Close Trash"></button>
+            <h2 id="t-trash">Trash</h2>
+          </div>
+          <div class="fstatus">3 items, 42K in Trash</div>
+          <table class="flist">
+            <thead><tr><th>Name</th><th>Kind</th></tr></thead>
+            <tbody>
+              <tr><td>star_wars_theme.zip</td><td>archive</td></tr>
+              <tr><td>starfield.js</td><td>script</td></tr>
+              <tr><td>dark_mode.css</td><td>stylesheet</td></tr>
+            </tbody>
+          </table>
+          <div class="wbody">
+            <p>
+              The theme before the Macintosh. It served honorably. (I did once found, run,
+              and sell an actual lightsaber company, so it was never entirely unearned.)
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="alert" id="alert" aria-labelledby="alert-msg">
+      <p id="alert-msg"></p>
+      <form method="dialog"><button class="btn default">OK</button></form>
+    </dialog>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const $ = (id) => document.getElementById(id);
+        const screen = $('screen');
+        const store = (fn) => { try { fn(); } catch (e) { /* storage blocked */ } };
+
+        /* boot: any click or key skips it */
+        const boot = $('boot');
+        if (root.classList.contains('booting')) {
+          const finish = () => {
+            root.classList.remove('booting');
+            store(() => sessionStorage.setItem('fb-booted', '1'));
+          };
+          setTimeout(() => boot.classList.add('phase2'), 1100);
+          setTimeout(finish, 2300);
+          boot.addEventListener('click', finish);
+          document.addEventListener('keydown', finish, { once: true });
+        }
+
+        /* clock */
+        const tick = () => {
+          $('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        };
+        tick();
+        setInterval(tick, 5000);
+
+        /* windows */
+        const wins = [...document.querySelectorAll('.win')];
+        const phone = matchMedia('(max-width: 720px)');
+        const openers = new Map();
+        let zTop = 20;
+        const activate = (w) => {
+          if (w.classList.contains('active')) return;
+          wins.forEach((x) => x.classList.toggle('active', x === w));
+          w.style.zIndex = ++zTop;
+        };
+        const openWin = (w, opener) => {
+          w.hidden = false;
+          openers.set(w, opener);
+          activate(w);
+          w.focus({ preventScroll: true });
+          if (phone.matches) w.scrollIntoView({ block: 'nearest' });
+        };
+        wins.forEach((w) => {
+          w.addEventListener('pointerdown', () => activate(w));
+          w.addEventListener('focusin', () => activate(w));
+          w.querySelector('.close').addEventListener('click', () => {
+            w.hidden = true;
+            w.classList.remove('active');
+            (openers.get(w) || document.querySelector(`.dicon[data-open="${w.id}"]`)).focus();
+          });
+
+          const bar = w.querySelector('.titlebar');
+          let drag = null;
+          bar.addEventListener('pointerdown', (e) => {
+            if (phone.matches || e.button !== 0 || e.target.closest('.close')) return;
+            drag = { x: e.clientX - w.offsetLeft, y: e.clientY - w.offsetTop };
+            bar.setPointerCapture(e.pointerId);
+          });
+          bar.addEventListener('pointermove', (e) => {
+            if (!drag) return;
+            const x = Math.max(60 - w.offsetWidth, Math.min(e.clientX - drag.x, screen.clientWidth - 60));
+            const y = Math.max(26, Math.min(e.clientY - drag.y, screen.clientHeight - 30));
+            w.style.left = `${x}px`;
+            w.style.top = `${y}px`;
+          });
+          ['pointerup', 'pointercancel'].forEach((t) => bar.addEventListener(t, () => { drag = null; }));
+        });
+
+        /* menus: click to open, arrow keys to move, Escape to close */
+        const titles = [...document.querySelectorAll('.mtitle')];
+        const menuOf = (t) => $(t.getAttribute('aria-controls'));
+        const openTitle = () => titles.find((t) => t.getAttribute('aria-expanded') === 'true');
+        const showMenu = (title) => titles.forEach((t) => {
+          t.setAttribute('aria-expanded', String(t === title));
+          menuOf(t).hidden = t !== title;
+        });
+        titles.forEach((t) => {
+          t.addEventListener('click', () => showMenu(openTitle() === t ? null : t));
+          t.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse' && openTitle()) showMenu(t);
+          });
+        });
+        document.querySelector('.menubar').addEventListener('keydown', (e) => {
+          const group = e.target.closest('.mgroup');
+          if (!group) return;
+          const title = group.querySelector('.mtitle');
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            showMenu(title);
+            const items = [...group.querySelectorAll('.mi')];
+            const i = items.indexOf(document.activeElement);
+            const next = e.key === 'ArrowDown' ? i + 1 : (i < 0 ? items.length : i) - 1;
+            items[(next + items.length) % items.length].focus();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            const step = e.key === 'ArrowRight' ? 1 : -1;
+            const to = titles[(titles.indexOf(title) + step + titles.length) % titles.length];
+            if (openTitle()) showMenu(to);
+            to.focus();
+          } else if (e.key === 'Escape' && openTitle()) {
+            showMenu(null);
+            title.focus();
+          }
+        });
+        document.addEventListener('focusin', (e) => { if (!e.target.closest('.mgroup')) showMenu(null); });
+
+        /* colour or 1-bit */
+        const labelScheme = () => { $('mi-scheme').textContent = root.dataset.scheme ? 'Black & White' : 'Colors'; };
+        labelScheme();
+
+        const say = (msg) => { $('alert-msg').textContent = msg; $('alert').showModal(); };
+        const actions = {
+          cleanup: () => wins.forEach((w) => { w.style.left = w.style.top = ''; }),
+          pattern: () => screen.classList.toggle('plain'),
+          scheme: () => {
+            if (root.dataset.scheme) delete root.dataset.scheme;
+            else root.dataset.scheme = 'color';
+            store(() => localStorage.setItem('fb-scheme', root.dataset.scheme || '1bit'));
+            labelScheme();
+          },
+          emptytrash: () => say('The Trash contains "star_wars_theme.zip" and 2 other items. They will be deleted permanently. (This is not a threat. It is a promise.)'),
+          restart: () => { store(() => sessionStorage.removeItem('fb-booted')); location.reload(); },
+          shutdown: () => say('It is now safe to close this tab. Thank you for visiting.'),
+        };
+
+        document.addEventListener('click', (e) => {
+          const el = e.target.closest('[data-open], [data-act]');
+          const fromMenu = el && el.closest('.mgroup');
+          if (!e.target.closest('.mtitle')) showMenu(null);
+          if (!el) return;
+          const opener = fromMenu ? fromMenu.querySelector('.mtitle') : el;
+          if (fromMenu) opener.focus();
+          if (el.dataset.open) openWin($(el.dataset.open), opener);
+          else actions[el.dataset.act]();
+        });
+      })();
+    </script>
+  </body>
+</html>

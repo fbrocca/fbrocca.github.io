@@ -1,69 +1,235 @@
 ---
-import Desktop from '../layouts/Desktop.astro';
-import MacWindow from '../components/MacWindow.astro';
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import PixelPortrait from '../components/PixelPortrait.astro';
+import projects from '../data/projects.json';
+import { getMedia } from '../lib/media';
+
+const media = await getMedia();
+const feature = media.find((m) => m.featured && m.youtube);
+const rest = media.filter((m) => m !== feature);
+
+// Each job is tied to a port on the route strip by `id`.
+const jobs = [
+  {
+    id: 'job-xeneta',
+    when: '2024 to present',
+    company: 'Xeneta',
+    title: 'Chief Product Officer',
+    proof: 'The company’s first CPO, leading six functions across Europe, Asia and the US.',
+    detail: [
+      { text: 'My organization covers product management, UX design, product marketing, sales enablement, value engineering and market intelligence.' },
+      { text: 'Beyond the AI work we launched the industry’s first financial derivatives and expanded into new data products. I sit on the executive team and contribute to company strategy, M&A and board work.' },
+    ],
+  },
+  {
+    id: 'job-amazon',
+    when: '2020 to 2024',
+    company: 'Amazon',
+    title: 'Head of Product, Global Transportation Technology',
+    proof: '10+ products used by 30,000+ people, and a program that returned $1B+ in 2022.',
+    detail: [
+      { text: 'I led the portfolio across North America, Europe and APAC, and was worldwide product lead for Supply Chain Configuration Automation, the multi-year program optimizing Amazon’s fulfillment network.' },
+      { head: 'Earlier: Senior Technical Product Manager, Vehicle Telematics', text: 'I built a predictive maintenance product for the largest last-mile fleet in the world, worth $100M+ in net present value.' },
+    ],
+  },
+  {
+    id: 'job-msc',
+    when: '2013 to 2020',
+    company: 'MSC',
+    title: 'Director of Business Transformation',
+    proof: 'From the export desk to running a region to an automation program saving $50M+ a year.',
+    detail: [
+      { text: 'I built the company’s first data science and software product teams, rolled out ERP and CRM platforms across ten countries, and set up a 300-engineer technology center in Chennai.' },
+      { head: 'Earlier: P&L owner, Southeast US', text: 'I was responsible for the results of the largest MSC office in North America and its 350+ employees, reporting to the CEO.' },
+      { head: 'First: the export desk', text: 'Where I started. I built and led a 17-person export team and founded the MSC Academy, a leadership program that spread to six agencies.' },
+    ],
+  },
+];
+
+const ports = [
+  { city: 'Padua', code: 'IT PDA', note: 'Engineering, 2012' },
+  { city: 'Charleston', code: 'US CHS', note: 'MSC, 2013', job: 'job-msc' },
+  { city: 'Seattle', code: 'US SEA', note: 'Amazon, 2020', job: 'job-amazon' },
+  { city: 'Oslo', code: 'NO OSL', note: 'Xeneta, 2024', job: 'job-xeneta' },
+];
 ---
-<Desktop
-  title="Fabio Brocca — Chief Product Officer"
-  description="Product executive with 15+ years building data-driven AI platforms in freight, logistics, and supply chain. CPO at Xeneta, formerly Amazon and MSC."
-  boot={true}
+<Base
+  title="Fabio Brocca, Chief Product Officer"
+  description="Fabio Brocca is Chief Product Officer at Xeneta. He has spent 15+ years building data and AI platforms for freight, logistics and supply chain."
+  current="home"
 >
-  <MacWindow title="About Fabio" id="win-about" style="left:calc(50% - 210px); top:110px; width:420px" pad={true}>
-    <div class="about-top">
-      <svg class="i-mac" width="52" height="68" viewBox="0 0 30 40" shape-rendering="crispEdges" aria-hidden="true">
-        <rect x="1" y="1" width="28" height="34" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2"/>
-        <rect x="5" y="5" width="20" height="16" fill="var(--c-screen,#fff)" stroke="#000" stroke-width="2"/>
-        <rect x="11" y="9" width="2" height="4" fill="#000"/>
-        <rect x="17" y="9" width="2" height="4" fill="#000"/>
-        <rect x="14" y="12" width="2" height="3" fill="#000"/>
-        <rect x="10" y="16" width="2" height="2" fill="#000"/>
-        <rect x="12" y="17" width="6" height="2" fill="#000"/>
-        <rect x="18" y="16" width="2" height="2" fill="#000"/>
-        <rect x="5" y="26" width="12" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <rect x="21" y="26" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <rect x="1" y="35" width="28" height="4" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2"/>
-      </svg>
+  <section class="bio">
+    <div class="who">
+      <PixelPortrait size={80} />
       <div>
         <h1>Fabio Brocca</h1>
-        <div class="sub">System Software: Chief Product Officer</div>
-        <div class="sub">© Fabio Brocca 2011–2026</div>
+        <p class="role">Chief Product Officer at Xeneta</p>
       </div>
     </div>
 
-    <p class="about-lede">
-      C-level executive with 15+ years building data-driven AI platforms in
-      freight, logistics, and supply chain.
-    </p>
+    <p class="lede">I build products for the people who move the world’s freight.</p>
+    <p>At <a href="https://www.xeneta.com" rel="noopener">Xeneta</a>, the largest ocean and air freight rate intelligence platform, I lead a team of 40+. ARR is growing more than 30% a year, and we shipped the first agentic AI in freight procurement.</p>
+    <p>Before that I ran product for Amazon’s global transportation technology, and before that I spent seven years at MSC, where I started on the export desk and ended up leading business transformation.</p>
+    <p>I’m Italian and live in Mount Pleasant, South Carolina. I teach at the College of Charleston, advise a couple of companies, and once founded, ran and sold a lightsaber company.</p>
 
-    <nav class="link-list" aria-label="Main links">
-      <a class="mbtn link-item" href="/resume/">Résumé</a>
-      <a class="mbtn link-item" href="/media/">Media</a>
-      <a class="mbtn link-item" href="/blog/">Blog</a>
-      <a class="mbtn link-item" href="https://www.linkedin.com/in/fabiobrocca/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </nav>
-  </MacWindow>
-</Desktop>
+    <ul class="actions">
+      <li><a href="/resume/">Resume</a></li>
+      <li><a href="mailto:fabio@inperaco.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/fabiobrocca/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </section>
 
-<style>
-  .about-lede {
-    font-size: 13px;
-    line-height: 1.6;
-    border-top: 1px solid #000;
-    padding-top: 12px;
-    margin: 0 0 14px;
-  }
+  <section class="block" id="work">
+    <h2>Work</h2>
 
-  .link-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding-bottom: 4px;
-  }
+    <ol class="route" aria-label="The route so far. Each port opens the job below.">
+      {ports.map((p) => (
+        <li>
+          {p.job ? (
+            <a href={`#${p.job}`} data-job={p.job} aria-controls={p.job} aria-expanded="false">
+              <b>{p.city}</b><code title="UN/LOCODE">{p.code}</code><span>{p.note}</span>
+            </a>
+          ) : (
+            <div><b>{p.city}</b><code title="UN/LOCODE">{p.code}</code><span>{p.note}</span></div>
+          )}
+        </li>
+      ))}
+    </ol>
 
-  .link-item {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    padding: 7px 18px;
-    font-size: 14px;
-  }
-</style>
+    <div class="jobs">
+      {jobs.map((j) => (
+        <details id={j.id} name="job">
+          <summary>
+            <span class="when">{j.when}</span>
+            <div>
+              <h3>{j.company}<span>, {j.title}</span></h3>
+              <p class="proof">{j.proof}</p>
+            </div>
+            <i class="sign" aria-hidden="true"></i>
+          </summary>
+          <div class="detail">
+            {j.detail.map((d) => (
+              <>
+                {d.head && <h4>{d.head}</h4>}
+                <p>{d.text}</p>
+              </>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+    <p class="more"><a href="/resume/">Read the full resume</a></p>
+  </section>
+
+  <section class="block" id="media">
+    <h2>Media</h2>
+
+    {feature && (
+      <div class="feature">
+        <a
+          class="video"
+          href={`https://www.youtube.com/watch?v=${feature.youtube}`}
+          data-yt={feature.youtube}
+          rel="noopener"
+          aria-label={`Play ${feature.title}`}
+        >
+          <img src={`https://i.ytimg.com/vi/${feature.youtube}/maxresdefault.jpg`} alt="" width="720" height="720" loading="lazy" />
+          <i class="play" aria-hidden="true"></i>
+        </a>
+        <div>
+          <p class="soft">{feature.kind}, {feature.dateLabel}</p>
+          <h3>{feature.title}</h3>
+          <p class="soft">{feature.source}</p>
+          <ul class="links">
+            {feature.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    )}
+
+    <ul class="rows">
+      {rest.map((m) => (
+        <li>
+          <span class="when">{m.dateLabel}</span>
+          <div>
+            {m.href
+              ? <a href={m.href} rel={m.external ? 'noopener' : undefined}>{m.title}</a>
+              : <span>{m.title}</span>}
+            <p>{m.kind === 'Keynote' && !m.href ? 'Live keynote' : m.kind}{m.source && `, ${m.source}`}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="block" id="projects">
+    <h2>Projects</h2>
+    <p>Things I build for fun, mostly on weekends.</p>
+    <ul class="rows plain" style="margin-top:16px">
+      {projects.map((p) => (
+        <li>
+          <div>
+            <a href={Object.values(p.links)[0]}>{p.name}</a>
+            <p>{p.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="more">I also keep a list of <a href="/books/">books I recommend</a>.</p>
+  </section>
+
+  <section class="block" id="contact">
+    <h2>Contact</h2>
+    <p>If you’re building something in freight or supply chain, hiring, or planning a conference, write to me. I work in English and Italian.</p>
+    <a class="mail" href="mailto:fabio@inperaco.com">fabio@inperaco.com</a>
+  </section>
+</Base>
+
+<script>
+  // The route strip drives the Work rows: a port opens its job, and the open
+  // job lights its port. Without this script the ports are plain anchors.
+  const ports = [...document.querySelectorAll<HTMLAnchorElement>('.route a[data-job]')];
+  const jobOf = (a: HTMLAnchorElement) => document.getElementById(a.dataset.job!) as HTMLDetailsElement | null;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const sync = () =>
+    ports.forEach((a) => {
+      const open = !!jobOf(a)?.open;
+      a.parentElement!.classList.toggle('on', open);
+      a.setAttribute('aria-expanded', String(open));
+    });
+
+  ports.forEach((a) => {
+    const job = jobOf(a);
+    if (!job) return;
+    job.addEventListener('toggle', sync);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      job.open = !job.open;
+      if (job.open) job.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
+
+  // a link straight to a job (/#job-amazon) arrives with it open
+  const linked = location.hash && document.querySelector<HTMLDetailsElement>(`.jobs details${location.hash}`);
+  if (linked) linked.open = true;
+  sync();
+
+  // The featured video loads YouTube only when played.
+  document.querySelectorAll<HTMLAnchorElement>('.video[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = a.getAttribute('aria-label') ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'video playing';
+      box.append(frame);
+      a.replaceWith(box);
+      frame.focus();
+    });
+  });
+</script>

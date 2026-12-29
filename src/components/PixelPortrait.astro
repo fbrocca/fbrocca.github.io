@@ -1,0 +1,91 @@
+---
+// A 24x24 pixel portrait drawn from the character map below. Edit the rows
+// (one character per pixel) or the colours to change the likeness. To use a
+// real pixel-art or cartoon image instead, drop it at
+// public/images/portrait.png and pass src="/images/portrait.png".
+interface Props {
+  src?: string;
+  size?: number;
+  /** set for pixel-art images so they scale with hard edges */
+  pixelated?: boolean;
+  label?: string;
+}
+const { src, size = 72, pixelated = false, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
+
+const colours: Record<string, string> = {
+  H: '#1c1512', // hair, swept back
+  h: '#3b2f2b', // hair, lit
+  f: '#4a3d38', // faded sides
+  B: '#1c1512', // brows
+  D: '#241a17', // beard
+  S: '#e3a981', // skin
+  s: '#cb8d66', // skin, shaded
+  E: '#14212b', // eyes
+  T: '#ffffff', // smile
+  M: '#8f3f38', // lower lip
+  W: '#ffffff', // shirt
+  J: '#6d2a35', // jacket
+  j: '#521f28', // lapel
+};
+
+const rows = [
+  '........................',
+  '.........HHHHHHH........',
+  '.......HHHHhhHHHHH......',
+  '......HHHhhHHHHHHHH.....',
+  '.....HHHhHHHHHHHHHHH....',
+  '.....HHHHHHHHHHHHHHH....',
+  '.....fHHSSSSSSSSSHHf....',
+  '.....fHSSSSSSSSSSSHf....',
+  '.....fSBBBSSSSSBBBSf....',
+  '.....fSSSSSSSSSSSSSf....',
+  '.....sSSEESSSSSEESSs....',
+  '.....sSSSSSSsSSSSSSs....',
+  '......DDSSSSsSSSSDD.....',
+  '......DDDSDDDDDSDDD.....',
+  '......DDDTTTTTTTDDD.....',
+  '......DDDDMMMMMDDDD.....',
+  '......DDDDDDDDDDDDD.....',
+  '.......DDDDDDDDDDD......',
+  '........DDDDDDDDD.......',
+  '.........DDDDDDD........',
+  '.....JJJWWWsssWWWJJJ....',
+  '...JJJJJJWWsssWWJJJJJJ..',
+  '.JJJJJJJJJWWWWWJJJJJJJJ.',
+  'JJJJJJJJJJjWWWjJJJJJJJJJ',
+];
+const N = rows.length;
+if (rows.some((r) => r.length !== N)) throw new Error('PixelPortrait: every row must be ' + N + ' characters');
+
+// merge horizontal runs of one colour into single rects
+const rects: { x: number; y: number; w: number; fill: string }[] = [];
+rows.forEach((row, y) => {
+  let x = 0;
+  while (x < row.length) {
+    const c = row[x];
+    let w = 1;
+    while (row[x + w] === c) w++;
+    if (colours[c]) rects.push({ x, y, w, fill: colours[c] });
+    x += w;
+  }
+});
+---
+{src ? (
+  <img class:list={['portrait', { pixelated }]} src={src} alt={label} width={size} height={size} />
+) : (
+  <svg class="portrait" width={size} height={size} viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges" role="img" aria-label={label}>
+    {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+  </svg>
+)}
+
+<style>
+  .portrait {
+    display: block;
+    flex: none;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background: #dfe7f6;
+    object-fit: cover;
+  }
+  .pixelated { image-rendering: pixelated; }
+</style>

@@ -6,8 +6,8 @@ export async function GET(context) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'Fabio Brocca — Blog',
-    description: 'Writing on product leadership, AI, freight, and building product organizations.',
+    title: 'Fabio Brocca',
+    description: 'Essays from my Media page, on product leadership, AI, freight and building product organizations.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

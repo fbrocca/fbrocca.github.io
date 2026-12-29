@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Wolfenstein 3D in the browser",
+    "year": "2026",
+    "summary": "The 1992 shareware episode running in DOSBox compiled to WebAssembly. No install, just the arrow keys.",
+    "links": {
+      "Play": "https://www.fabiobrocca.tech/retro-games/wolf3d/",
+      "Source": "https://github.com/fbrocca/retro-games"
+    }
+  },
+  {
+    "name": "Prince of Persia in the browser",
+    "year": "2026",
+    "summary": "The 1990 classic in an HTML5 port. You have 60 minutes to save the princess.",
+    "links": {
+      "Play": "https://www.fabiobrocca.tech/retro-games/prince/",
+      "Source": "https://github.com/fbrocca/retro-games"
+    }
+  },
+  {
+    "name": "This website",
+    "year": "2026",
+    "summary": "Built with Astro and hosted on GitHub Pages. An earlier version was a working Macintosh System 7 desktop, and a piece of it survives.",
+    "links": {
+      "Source": "https://github.com/fbrocca/fbrocca.github.io",
+      "The old Mac": "/mac/"
+    }
+  }
+]

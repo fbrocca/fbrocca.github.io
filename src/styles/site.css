@@ -1,0 +1,194 @@
+/* Fabio Brocca, personal site.
+   Chart conventions: deep water is white, shallows are blue, land is buff,
+   courses are magenta. One typeface (Archivo), condensed for display.
+
+   Shared building blocks for every page:
+     .wrap        page-width container
+     .page        a sub-page body (single reading column)
+     .pagehead    sub-page title: big condensed h1, optional .lede, course rule
+     .rows        timetable list: <li><span class="when">..</span><div>..</div></li>
+     .kind        small type label inside a row (Essay, Podcast, Keynote)
+     .soft        secondary text colour
+     .prose       long-form text (posts)
+     .plan        chart-inset frame with the graduated border                  */
+
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/archivo/wdth-italic.css';
+
+:root {
+  --deep: #fff;
+  --shoal: #d9edf7;
+  --shallow: #b4daec;
+  --land: #f1dda3;
+  --ink: #14212b;
+  --soft: #4c5b66;
+  --rule: #d5dde3;
+  --course: #a81e7d;
+  --navy: #1d3c9a;
+
+  --plan: 200px;
+  --measure: 37em;
+  --font: 'Archivo Variable', Archivo, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font);
+  font-stretch: 100%;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+img, svg { max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--course);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--course); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--course);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 9; }
+.skip:focus { left: 8px; }
+.soft { color: var(--soft); }
+
+/* ---------- frame ---------- */
+.wrap { width: min(1040px, 100% - 48px); margin-inline: auto; }
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+  flex-wrap: wrap;
+  padding-block: 28px 56px;
+}
+.top .name { font-weight: 700; text-decoration: none; }
+.top ul { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 0; padding: 0; list-style: none; }
+.top li a { display: block; padding-block: 4px; text-decoration-color: transparent; }
+.top li a:hover, .top li a[aria-current] { text-decoration-color: var(--course); }
+
+.foot { border-top: 10px solid var(--shoal); background: var(--land); margin-top: 96px; }
+.foot .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-block: 22px;
+  font-size: 0.9375rem;
+}
+.foot ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; padding: 0; }
+.foot a { text-decoration-color: var(--ink); }
+.foot .egg { display: inline-flex; align-items: center; gap: 8px; }
+.foot .egg svg { width: 15px; height: 20px; flex: none; }
+
+/* ---------- type ---------- */
+h2 { font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; }
+h3 { font-size: 1.0625rem; font-weight: 700; line-height: 1.45; }
+
+/* the display voice: Archivo at its narrowest width */
+.display {
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+}
+
+/* ---------- chart-inset frame ---------- */
+.plan {
+  width: var(--plan);
+  height: var(--plan);
+  padding: 5px;
+  border: 1px solid var(--ink);
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 18px, #fff 18px 36px) 0 0 / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 18px, #fff 18px 36px) 0 100% / 100% 3px no-repeat,
+    repeating-linear-gradient(var(--ink) 0 18px, #fff 18px 36px) 0 0 / 3px 100% no-repeat,
+    repeating-linear-gradient(var(--ink) 0 18px, #fff 18px 36px) 100% 0 / 3px 100% no-repeat,
+    #fff;
+}
+.plan > svg { display: block; width: 100%; height: 100%; outline: 1px solid var(--ink); background: #fff; }
+
+/* ---------- sub-pages ---------- */
+.page { padding-bottom: 8px; }
+.pagehead { margin-bottom: 56px; }
+.pagehead h1 {
+  font-size: clamp(3.25rem, 1.6rem + 7.5vw, 6.5rem);
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+.pagehead .lede { max-width: var(--measure); margin-top: 22px; font-size: 1.1875rem; line-height: 1.5; }
+/* a short plotted course under every page title, ending at a port */
+.pagehead::after {
+  content: '';
+  display: block;
+  width: min(100%, 220px);
+  height: 17px;
+  margin-top: 30px;
+  background:
+    radial-gradient(circle at calc(100% - 8.5px) 50%, var(--ink) 0 3.5px, #fff 3.5px 6px, var(--course) 6px 8.5px, transparent 9px),
+    linear-gradient(var(--course), var(--course)) 0 50% / calc(100% - 17px) 2.5px no-repeat;
+}
+
+.section { margin-top: 72px; }
+.section > h2 { margin-bottom: 20px; }
+.section > p { max-width: var(--measure); margin-bottom: 16px; }
+
+/* timetable rows: dates in one column, the thing in the next */
+.rows { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+.rows > li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 4px 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.rows .when { color: var(--soft); font-variant-numeric: tabular-nums; }
+.rows h3 { font-weight: 600; }
+.rows p { max-width: var(--measure); }
+.rows p + p { margin-top: 6px; }
+.kind { color: var(--course); font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; padding: 0; margin-top: 8px; }
+
+/* ---------- long-form ---------- */
+.prose { max-width: var(--measure); font-size: 1.125rem; line-height: 1.65; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { margin-top: 2em; font-size: 1.5rem; }
+.prose h3 { margin-top: 1.6em; }
+.prose ul, .prose ol { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.4em; }
+.prose blockquote { margin: 1.4em 0; padding-left: 20px; border-left: 3px solid var(--course); }
+.prose pre { overflow-x: auto; padding: 16px; background: #f1f5f8; font-size: 0.9rem; }
+.prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2em; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .wrap { width: auto; margin-inline: 20px; }
+  .top { padding-bottom: 36px; }
+  .top ul { gap: 2px 20px; }
+  .pagehead { margin-bottom: 40px; }
+  .rows > li { grid-template-columns: 1fr; }
+  .rows .when { font-size: 0.9375rem; }
+  .section { margin-top: 56px; }
+  .foot { margin-top: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .top nav, .foot, .skip { display: none; }
+  body { font-size: 11pt; }
+  a { text-decoration: none; }
+}

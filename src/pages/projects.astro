@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import projects from '../data/projects.json';
+---
+<Base
+  title="Projects, Fabio Brocca"
+  description="Side projects by Fabio Brocca: retro games running in the browser, and this website."
+  current="projects"
+>
+  <div class="page">
+    <header class="pagehead">
+      <h1>Projects</h1>
+      <p class="lede">Things I build for fun, mostly on weekends. More to come.</p>
+    </header>
+
+    <ul class="rows">
+      {projects.map((p) => (
+        <li>
+          <span class="when">{p.year}</span>
+          <div>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <ul class="links">
+              {Object.entries(p.links).map(([label, href]) => (
+                <li>
+                  <a href={href} rel={href.startsWith('http') ? 'noopener' : undefined}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

@@ -1,36 +1,59 @@
 ---
-import Desktop from '../layouts/Desktop.astro';
-import MacWindow from '../components/MacWindow.astro';
-import media from '../data/media.json';
+import Base from '../layouts/Base.astro';
+import { getMedia, type MediaItem } from '../lib/media';
+
+// getMedia() is already newest first, so years come out in order
+const years: { year: number; items: MediaItem[] }[] = [];
+for (const item of await getMedia()) {
+  const year = new Date(item.sort).getUTCFullYear();
+  if (years.at(-1)?.year !== year) years.push({ year, items: [] });
+  years.at(-1)!.items.push(item);
+}
 ---
-<Desktop
-  title="Media — Fabio Brocca"
-  description="Podcast appearances and keynotes by Fabio Brocca: Product Thinking with Melissa Perri, The Freight Debate, Out of the Box, and Xeneta Summit."
+<Base
+  title="Media, Fabio Brocca"
+  description="Essays, podcasts, keynotes and videos from Fabio Brocca on product leadership, AI and freight."
+  current="media"
 >
-  <MacWindow title="Media" id="win-media" style="left:300px; top:70px; width:600px; height:620px" zoom={true}>
-    <div class="fstatus">{media.length} items · podcasts &amp; keynotes</div>
-    <div class="doc" style="max-width:none">
-      {media.map((m) => (
-        <div class="media-item">
-          <h2>♪ {m.title}</h2>
-          <p class="meta">{m.show} · {m.date} · {m.type}</p>
-          <p>{m.summary}</p>
-          {Object.entries(m.links).length > 0 && (
-            <p class="media-links">
-              {Object.entries(m.links).map(([name, url]) => (
-                <a class="mbtn" href={url} target="_blank" rel="noopener">{name} ↗</a>
-              ))}
-            </p>
-          )}
-        </div>
-      ))}
-    </div>
-  </MacWindow>
-</Desktop>
+  <div class="page">
+    <header class="pagehead">
+      <h1>Media</h1>
+      <p class="lede">My essays, podcasts, keynotes and videos on product leadership, AI and freight.</p>
+    </header>
+
+    {years.map(({ year, items }) => (
+      <section class="year">
+        <h2>{year}</h2>
+        <ul class="rows">
+          {items.map((m) => (
+            <li>
+              <span class="when">{m.dateLabel}</span>
+              <div>
+                <p class="kind">{m.kind}</p>
+                <h3>
+                  {m.href
+                    ? <a href={m.href} rel={m.external ? 'noopener' : undefined}>{m.title}</a>
+                    : m.title}
+                </h3>
+                {m.source && <p class="soft">{m.source}</p>}
+                <p>{m.summary}</p>
+                {m.external && m.links.length > 1 && (
+                  <ul class="links">
+                    {m.links.map((l) => (
+                      <li><a href={l.url} rel="noopener">{l.label}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
 
 <style>
-  .media-item { border-bottom: 1px solid #000; padding-bottom: 14px; margin-bottom: 16px; }
-  .media-item:last-child { border-bottom: 0; margin-bottom: 0; }
-  .media-links { display: flex; gap: 10px; flex-wrap: wrap; }
-  .media-links .mbtn { font-size: 12px; padding: 3px 12px; }
+  .year + .year { margin-top: 48px; }
+  .year > h2 { margin-bottom: 12px; font-size: 1.25rem; }
 </style>

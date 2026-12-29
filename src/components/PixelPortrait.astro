@@ -1,0 +1,75 @@
+---
+// A 16x16 pixel portrait, drawn from the character map below and framed like
+// a chart inset. Edit the rows (one character per pixel) or the colours to
+// change the likeness. To use a real pixel-art image instead, drop it at
+// public/images/portrait.png and pass src="/images/portrait.png".
+interface Props {
+  src?: string;
+  label?: string;
+}
+const { src, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
+
+const colours: Record<string, string> = {
+  H: '#2b1d14', // hair
+  S: '#e6b48c', // skin
+  s: '#cf9670', // skin, shaded
+  E: '#14212b', // eyes
+  M: '#9b4a3c', // mouth
+  W: '#ffffff', // shirt
+  J: '#1d3c9a', // jacket
+};
+
+const rows = [
+  '................',
+  '.....HHHHHH.....',
+  '....HHHHHHHH....',
+  '...HHHHHHHHHH...',
+  '...HHSSSSSSHH...',
+  '...HSSSSSSSSH...',
+  '...SSESSSSESS...',
+  '..sSSSSSSSSSSs..',
+  '...SSSSssSSSS...',
+  '...SSSSSSSSSS...',
+  '....SSMMMMSS....',
+  '.....SSSSSS.....',
+  '......ssss......',
+  '...JJJWssWJJJ...',
+  '..JJJJJWWJJJJJ..',
+  '.JJJJJJWWJJJJJJ.',
+];
+
+// merge horizontal runs of one colour into single rects
+const rects: { x: number; y: number; w: number; fill: string }[] = [];
+rows.forEach((row, y) => {
+  let x = 0;
+  while (x < row.length) {
+    const c = row[x];
+    let w = 1;
+    while (row[x + w] === c) w++;
+    if (colours[c]) rects.push({ x, y, w, fill: colours[c] });
+    x += w;
+  }
+});
+---
+<div class="plan portrait">
+  {src ? (
+    <img src={src} alt={label} width="160" height="160" />
+  ) : (
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label={label}>
+      <rect width="16" height="16" fill="var(--shoal)" />
+      {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+    </svg>
+  )}
+</div>
+
+<style>
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    outline: 1px solid var(--ink);
+    background: var(--shoal);
+  }
+</style>

@@ -1,115 +1,75 @@
-# fabiobrocca — personal website
+# fabiobrocca.tech
 
-Personal site of **Fabio Brocca** — Chief Product Officer. Built with
+Personal site of **Fabio Brocca**, Chief Product Officer. Built with
 [Astro](https://astro.build), served by GitHub Pages at
-**https://www.fabiobrocca.tech** (also reachable at fbrocca.github.io).
+**https://www.fabiobrocca.tech**.
 
-The site is a working **Classic Macintosh (System 7) desktop**: menu bar,
-draggable windows, desktop icons, a boot screen, and a Scrapbook. COLOR by
-default (Macintosh II style); switch to 1-bit black & white via
-**Special ▸ Black & White** — or the Konami code: ↑ ↑ ↓ ↓ ← → ← → B A.
+The design borrows from nautical charts: white water, buff land, and one
+magenta course line that runs down the home page through Padua, Charleston,
+Seattle and Oslo. Type is Archivo, condensed for the big titles.
 
-## 🗺 The desktop
+## Pages
 
-| Icon | Route | What it is |
+| Route | What it is | Where the content lives |
 | --- | --- | --- |
-| Fabio HD | `/` | "About Fabio" box (About This Macintosh parody) + Résumé |
-| Résumé | `/resume/` | Full résumé with a Download button |
-| The Journey | `/about/` | The four-chapter story + HyperCard Career Stack |
-| Writing | `/blog/` | Blog as a Finder list; posts open as documents |
-| Media | `/media/` | Podcasts & keynotes |
-| Photos | `/photos/` | Scrapbook (photos, one per page) |
-| Books | `/books/` | Recommended books with covers and why-I-loved-it notes |
-| Contact | `/contact/` | Contact dialog |
-| Trash | `/trash/` | The old Star Wars theme, resting honorably |
+| `/` | Intro, the career route, latest media, projects | `src/pages/index.astro` |
+| `/resume/` | Full resume, printable | `src/pages/resume.astro` |
+| `/media/` | Essays, podcasts, keynotes and videos in one list | `src/content/blog/*.md` and `src/data/media.json` |
+| `/projects/` | Side projects | `src/data/projects.json` |
+| `/books/` | Recommended books | `src/data/books.json` |
+| `/contact/` | Email and LinkedIn | `src/pages/contact.astro` |
+| `/mac/` | Easter egg: a small piece of the old Macintosh desktop | `src/pages/mac.astro` |
 
-Also in the menus: **Special ▸ Toggle Desktop Pattern**, **Restart**
-(replays the boot screen), **Empty Trash…**, and a live menu-bar clock.
+## Adding things
 
-There is also a **Games folder** on the desktop (`/games/`) with two
-playable classics, both fully self-hosted:
+**A podcast, keynote or video.** Add one entry to `src/data/media.json`:
+`type` (`podcast`, `keynote` or `video`), `show`, `title`, `date` (`"2026"` or
+`"2026-03"`), `summary`, and `links` (label to URL; the first link is the one
+the title points at).
 
-- **Wolfenstein 3D** (`/game/`) — the 1992 shareware episode running in
-  DOSBox compiled to WebAssembly ([js-dos](https://js-dos.com), GPL-2.0),
-  in `public/wolf3d/`. The shareware episode is freely redistributable;
-  Wolfenstein 3D © 1992 id Software.
-- **Prince of Persia** (`/prince/`) — the
-  [PrinceJS](https://github.com/ultrabolido/PrinceJS) HTML5 port
-  (ISC-licensed code), in `public/prince/`. Prince of Persia © 1990
-  Brøderbund.
+**An essay.** Create `src/content/blog/my-post.md`:
 
-## ✍️ Writing a blog post (3 steps)
+```markdown
+---
+title: "My post title"
+description: "One sentence shown in the Media list."
+date: 2026-08-01
+tags: [product-leadership, ai]
+---
 
-1. Create a new file in `src/content/blog/`, e.g. `my-post.md`:
+Markdown content here.
+```
 
-   ```markdown
-   ---
-   title: "My post title"
-   description: "One-sentence summary shown in lists and search results."
-   date: 2026-08-01
-   tags: [product-leadership, ai]
-   ---
+It appears in Media and in the RSS feed at `/blog/my-post/`. Add `draft: true`
+to keep it unpublished. You can also post from a phone: repo, Actions,
+"New blog post", Run workflow. To import LinkedIn posts in bulk, run
+`npm run import:linkedin -- path/to/Shares.csv` (see `scripts/`).
 
-   Your markdown content here. Headings, lists, quotes, code — it all works.
-   ```
+**A project.** Add an entry to `src/data/projects.json`: `name`, `year`,
+`summary`, `links`. The first three show on the home page.
 
-2. Commit and push to `main`.
-3. Done — GitHub Actions rebuilds and deploys automatically (~2 min).
+**A book.** Add an entry to `src/data/books.json`. Covers load from Open
+Library by ISBN; to host one yourself, drop `public/images/books/<slug>.jpg`.
 
-### Importing your LinkedIn posts
+**The resume PDF.** Drop a file at `public/resume.pdf` and the resume page
+links to it. Without it, the page offers "Print or save as PDF", which uses a
+print stylesheet.
 
-1. LinkedIn → **Settings & Privacy → Data privacy → Get a copy of your data**
-   → select **Posts** → Request archive (arrives by email in ~10 minutes).
-2. Unzip it and run:
+## The pixel portrait
 
-   ```bash
-   npm run import:linkedin -- path/to/Shares.csv
-   ```
+The portrait on the home page is drawn from a 16 by 16 character map in
+`src/components/PixelPortrait.astro`: one character per pixel, with the
+colours listed above it. Edit the rows to change the likeness, or drop a
+pixel-art image at `public/images/portrait.png` and pass
+`src="/images/portrait.png"` to `<PixelPortrait />` in `src/pages/index.astro`.
 
-   Every post longer than ~280 characters becomes a blog entry tagged
-   `linkedin`, with a link back to the original. Short posts are skipped
-   (tune with `--min-chars=`); existing files are never overwritten, so you
-   can edit imported posts and safely re-run after the next export.
-   Use `--dry-run` to preview. Review, delete what you don't want, push.
+## The games
 
-### Posting from anywhere (phone included)
+Wolfenstein 3D and Prince of Persia moved to their own repository,
+[fbrocca/retro-games](https://github.com/fbrocca/retro-games), served at
+https://www.fabiobrocca.tech/retro-games/ and listed under Projects.
 
-Repo → **Actions → "New blog post" → Run workflow** → paste the text of the
-post (e.g. a LinkedIn post you just published), optionally add the link to
-the original, and run. The post is committed and the site redeploys —
-about a minute end to end. Tick "draft" to stage it without publishing.
-
-Add `draft: true` to the frontmatter to keep a post out of the published site
-while you work on it. The filename becomes the URL: `my-post.md` →
-`/blog/my-post/`. Posts open in a MacWrite-style document window.
-
-## 🖼 Adding photos
-
-Drop image files into `public/images/journey/` (see [ASSETS.md](./ASSETS.md)
-for the expected filenames), push, and the placeholders in the Scrapbook and
-The Journey are replaced automatically. Photos render in full color in COLOR
-mode and dithered monochrome in 1-BIT mode.
-
-To add more Scrapbook photos, add an entry to the `photos` array in
-`src/pages/photos.astro`.
-
-Book covers: drop `<slug>.jpg` files (2:3 portrait) into
-`public/images/books/` — slugs are in `src/data/books.json`. Until then
-each book shows a styled typographic cover.
-
-## 📄 Résumé download
-
-The Download button serves `public/resume.pdf` if it exists — drop your real
-PDF there. Until then it falls back to a text version generated from the
-Résumé window itself.
-
-## 🎙 Adding a podcast / keynote
-
-Add one entry to `src/data/media.json`. Fields: `type` (`podcast` | `keynote`),
-`show`, `title`, `date`, `summary`, `image`, `featured`, and `links`
-(label → URL).
-
-## 🛠 Local development
+## Local development
 
 ```bash
 npm install
@@ -118,27 +78,21 @@ npm run build      # production build into dist/
 npm run preview    # serve the production build locally
 ```
 
-## 🌐 Custom domain
+Pushing to `main` deploys through GitHub Actions in about two minutes.
 
-The site runs on **www.fabiobrocca.tech**:
-
-- DNS: `CNAME` record `www` → `fbrocca.github.io`, plus the four GitHub
-  Pages `A` records on the apex (185.199.108–111.153).
-- Repo → Settings → Pages → Custom domain: `www.fabiobrocca.tech`,
-  with "Enforce HTTPS" enabled.
-- `site` in `astro.config.mjs` points at the domain (canonicals, sitemap, RSS).
-
-## 📁 Structure
+## Structure
 
 ```
 src/
-  pages/          → routes (each one is a window on the desktop)
-  content/blog/   → blog posts (markdown)
-  data/media.json → podcasts & keynotes
-  layouts/        → Desktop.astro (menu bar, icons, boot, window manager)
-  components/     → MacWindow, ResumeDoc, SmartImage
-  styles/         → global.css (the whole System 7 design system)
+  pages/           routes
+  layouts/         Base.astro (header, nav, footer)
+  components/      Port (chart inset and course leg), PixelPortrait
+  styles/          site.css (shared), home.css (the course lane)
+  lib/media.ts     merges essays and media.json into one list
+  data/            media, projects, books, coastline paths
+  content/blog/    essays (markdown)
 public/
-  fonts/          → ChicagoFLF.woff2 (freeware Chicago recreation, R. Casady)
-  images/         → your photos (see ASSETS.md)
+  fonts/           ChicagoFLF.woff2, used only by the /mac/ easter egg
 ```
+
+Coastlines are from Natural Earth (public domain).

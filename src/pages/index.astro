@@ -1,69 +1,144 @@
 ---
-import Desktop from '../layouts/Desktop.astro';
-import MacWindow from '../components/MacWindow.astro';
+import '../styles/home.css';
+import Base from '../layouts/Base.astro';
+import Port from '../components/Port.astro';
+import PixelPortrait from '../components/PixelPortrait.astro';
+import projects from '../data/projects.json';
+import { getMedia } from '../lib/media';
+
+const media = (await getMedia()).slice(0, 5);
+
+// lane positions follow each port's longitude
+const X = { padua: 72, charleston: 41.9, seattle: 28, oslo: 71.6 };
 ---
-<Desktop
-  title="Fabio Brocca — Chief Product Officer"
-  description="Product executive with 15+ years building data-driven AI platforms in freight, logistics, and supply chain. CPO at Xeneta, formerly Amazon and MSC."
-  boot={true}
+<Base
+  title="Fabio Brocca, Chief Product Officer"
+  description="Fabio Brocca is Chief Product Officer at Xeneta. He has spent 15+ years building data and AI platforms for freight, logistics and supply chain."
+  current="home"
 >
-  <MacWindow title="About Fabio" id="win-about" style="left:calc(50% - 210px); top:110px; width:420px" pad={true}>
-    <div class="about-top">
-      <svg class="i-mac" width="52" height="68" viewBox="0 0 30 40" shape-rendering="crispEdges" aria-hidden="true">
-        <rect x="1" y="1" width="28" height="34" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2"/>
-        <rect x="5" y="5" width="20" height="16" fill="var(--c-screen,#fff)" stroke="#000" stroke-width="2"/>
-        <rect x="11" y="9" width="2" height="4" fill="#000"/>
-        <rect x="17" y="9" width="2" height="4" fill="#000"/>
-        <rect x="14" y="12" width="2" height="3" fill="#000"/>
-        <rect x="10" y="16" width="2" height="2" fill="#000"/>
-        <rect x="12" y="17" width="6" height="2" fill="#000"/>
-        <rect x="18" y="16" width="2" height="2" fill="#000"/>
-        <rect x="5" y="26" width="12" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <rect x="21" y="26" width="4" height="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
-        <rect x="1" y="35" width="28" height="4" fill="var(--c-body,#fff)" stroke="#000" stroke-width="2"/>
-      </svg>
-      <div>
-        <h1>Fabio Brocca</h1>
-        <div class="sub">System Software: Chief Product Officer</div>
-        <div class="sub">© Fabio Brocca 2011–2026</div>
-      </div>
-    </div>
+  <section class="hero">
+    <div class="hero-pic"><PixelPortrait /></div>
+    <h1 class="display bigname">Fabio<br />Brocca</h1>
+    <p class="role">Chief Product Officer at Xeneta</p>
+  </section>
 
-    <p class="about-lede">
-      C-level executive with 15+ years building data-driven AI platforms in
-      freight, logistics, and supply chain.
-    </p>
+  <section class="stop">
+    <Port
+      coast="padua" x={X.padua} next={X.charleston} distance="4,110 nautical miles"
+      label={{ text: 'Padua', x: 90, y: 91, end: true }}
+      sea={{ text: 'Adriatic Sea', x: 150, y: 148, rotate: 38 }}
+    />
+    <p class="lede">I build products for the people who move the world’s freight.</p>
+    <p>I’m the Chief Product Officer at <a href="https://www.xeneta.com" rel="noopener">Xeneta</a>, the world’s largest ocean and air freight rate intelligence platform. I lead a team of 40+, ARR is growing more than 30% a year, and we shipped the first agentic AI in freight procurement.</p>
+    <p>Before that I ran product teams at Amazon, and before that I spent seven years at MSC, where I started on the export desk and ended up leading business transformation.</p>
+    <p>I’m Italian. I studied engineering in Padua, left for Charleston, and have worked on supply chains for more than 15 years. The line on this page is the route so far.</p>
+  </section>
 
-    <nav class="link-list" aria-label="Main links">
-      <a class="mbtn link-item" href="/resume/">Résumé</a>
-      <a class="mbtn link-item" href="/media/">Media</a>
-      <a class="mbtn link-item" href="/blog/">Blog</a>
-      <a class="mbtn link-item" href="https://www.linkedin.com/in/fabiobrocca/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </nav>
-  </MacWindow>
-</Desktop>
+  <article class="stop" id="work">
+    <Port
+      coast="charleston" x={X.charleston} next={X.seattle} distance="2,110 nautical miles"
+      label={{ text: 'Charleston', x: 89, y: 91, end: true }}
+      sea={{ text: 'Atlantic Ocean', x: 148, y: 152 }}
+    />
+    <h2>MSC, Mediterranean Shipping Company</h2>
+    <p class="when">Charleston, 2013 to 2020</p>
+    <p>Four roles in seven years at the world’s largest container carrier.</p>
+    <h3>Director of Business Transformation</h3>
+    <p>I built the company’s first data science and software product teams, ran an automation program that saves $50M+ a year, and set up a 300-engineer technology center in Chennai.</p>
+    <h3>P&amp;L owner, Southeast US</h3>
+    <p>I was responsible for the results of the largest MSC office in North America and its 350+ employees, reporting to the CEO.</p>
+    <h3>Export desk</h3>
+    <p>Where I started. I built and led a 17-person export team and founded the MSC Academy, a leadership program that spread to six agencies.</p>
+  </article>
 
-<style>
-  .about-lede {
-    font-size: 13px;
-    line-height: 1.6;
-    border-top: 1px solid #000;
-    padding-top: 12px;
-    margin: 0 0 14px;
-  }
+  <article class="stop">
+    <Port
+      coast="seattle" x={X.seattle} next={X.oslo} distance="3,960 nautical miles"
+      label={{ text: 'Seattle', x: 111, y: 92 }}
+      sea={{ text: 'Pacific', x: 30, y: 120 }}
+    />
+    <h2>Amazon</h2>
+    <p class="when">Seattle, 2020 to 2024</p>
+    <h3>Head of Product, Global Transportation Technology</h3>
+    <p>I led 10+ products used by 30,000+ people, and was worldwide product lead for Supply Chain Configuration Automation, which returned $1B+ in 2022.</p>
+    <h3>Senior Technical Product Manager, Vehicle Telematics</h3>
+    <p>I built a predictive maintenance product for the largest last-mile fleet in the world, worth $100M+ in net present value.</p>
+  </article>
 
-  .link-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding-bottom: 4px;
-  }
+  <div class="stop">
+    <Port
+      coast="oslo" x={X.oslo} next={X.charleston} distance="3,740 nautical miles"
+      label={{ text: 'Oslo', x: 111, y: 92 }}
+      sea={{ text: 'Skagerrak', x: 62, y: 164, rotate: -36 }}
+    />
+    <article>
+      <h2>Xeneta</h2>
+      <p class="when">Oslo and worldwide, 2024 to present</p>
+      <h3>Chief Product Officer</h3>
+      <p>I’m the company’s first CPO. My team covers product, UX, product marketing, sales enablement, value engineering and market intelligence.</p>
+      <p style="margin-top:16px">We put agentic AI into procurement workflows, a first for the freight industry, and launched the industry’s first financial derivatives.</p>
+      <p style="margin-top:16px"><a href="/resume/">Read the full resume</a></p>
+    </article>
 
-  .link-item {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    padding: 7px 18px;
-    font-size: 14px;
-  }
-</style>
+    <section class="part" id="media">
+      <h2>Media</h2>
+      <p>Podcasts, keynotes and the occasional essay on product leadership in complex industries and AI that earns its keep.</p>
+      <ul class="rows">
+        {media.map((m) => (
+          <li>
+            <span class="when">{m.dateLabel}</span>
+            <div>
+              {m.href
+                ? <a href={m.href} rel={m.external ? 'noopener' : undefined}>{m.title}</a>
+                : <span>{m.title}</span>}
+              <p class="soft">{m.kind}{m.source && `, ${m.source}`}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/media/">All media</a></p>
+    </section>
+
+    <section class="part" id="projects">
+      <h2>Projects</h2>
+      <p>Things I build for fun, mostly on weekends.</p>
+      <ul class="rows">
+        {projects.slice(0, 3).map((p) => (
+          <li>
+            <span class="when">{p.year}</span>
+            <div>
+              <a href={Object.values(p.links)[0]}>{p.name}</a>
+              <p class="soft">{p.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/projects/">All projects</a></p>
+    </section>
+
+    <section class="part">
+      <h2>Ventures and teaching</h2>
+      <p>I founded <b>Inperaco</b>, an AI and supply chain consultancy, in 2021, and I advise <b>Oxford Data Plan</b>.</p>
+      <p>I also founded, ran and sold <b>Reel Saber</b>, a lightsaber company. I started <b>PM Circles</b>, a mentoring community that grew to 1,000+ product managers.</p>
+      <p>At the <b>College of Charleston</b> I teach MBA leadership, data analytics and supply chain. I also keep a list of <a href="/books/">books I recommend</a>.</p>
+    </section>
+
+    <section class="part">
+      <h2>Education</h2>
+      <ul class="rows">
+        <li><span class="when">2023</span><div>MS Data Science and Analytics, Georgia Tech</div></li>
+        <li><span class="when">2018</span><div>MBA, First Class Honors, Middlesex University London</div></li>
+        <li><span class="when">2012</span><div>BS Engineering, University of Padua</div></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="stop home" id="contact">
+    <Port x={X.charleston}>
+      <p class="homename" style={`left:${X.charleston}%`}><b>Mount Pleasant</b>South Carolina, home</p>
+    </Port>
+    <h2>Contact</h2>
+    <p>I live in Mount Pleasant, South Carolina, and work in English and Italian. If you’re building something in freight or supply chain, hiring, or planning a conference, write to me.</p>
+    <p><a href="mailto:fabio@inperaco.com">fabio@inperaco.com</a><br /><a href="https://www.linkedin.com/in/fabiobrocca/" rel="noopener">Connect on LinkedIn</a></p>
+  </section>
+</Base>

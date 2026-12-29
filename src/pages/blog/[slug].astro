@@ -1,7 +1,7 @@
 ---
-import Desktop from '../../layouts/Desktop.astro';
-import MacWindow from '../../components/MacWindow.astro';
+import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { formatDay } from '../../lib/media';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -10,21 +10,31 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const fmt = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const { title, description, date, tags } = post.data;
 ---
-<Desktop
-  title={`${post.data.title} — Fabio Brocca`}
-  description={post.data.description}
+<Base
+  title={`${title}, Fabio Brocca`}
+  description={description}
+  current="media"
   ogType="article"
 >
-  <MacWindow title={post.data.title} id="win-reader" style="left:300px; top:56px; width:620px; height:660px" zoom={true}>
-    <div class="ruler"></div>
-    <article class="doc">
-      <div class="post-head">
-        <h1>{post.data.title}</h1>
-        <p class="meta">{fmt}{post.data.tags.length > 0 && ` · ${post.data.tags.join(', ')}`}</p>
-      </div>
+  <div class="page">
+    <header class="pagehead">
+      <h1>{title}</h1>
+      <p class="lede soft">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDay(date)}</time>
+        {tags.length > 0 && <><br />{tags.join(', ')}</>}
+      </p>
+    </header>
+
+    <article class="prose">
       <Content />
     </article>
-  </MacWindow>
-</Desktop>
+
+    <p class="back"><a href="/media/">All media</a></p>
+  </div>
+</Base>
+
+<style>
+  .back { margin-top: 48px; }
+</style>

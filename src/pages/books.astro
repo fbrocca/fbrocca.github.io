@@ -84,6 +84,14 @@ const withCovers = books.map((b) => {
     width: 110px;
     aspect-ratio: 2 / 3;
   }
+  /* a hairline over the cover, so white jackets keep their edge on a white page */
+  .cover-slot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(20, 33, 43, 0.14);
+    pointer-events: none;
+  }
   .cover {
     position: absolute;
     inset: 0;

@@ -47,7 +47,7 @@ const jobs = [
   {
     company: 'MSC, Mediterranean Shipping Company',
     when: '2013 to 2020',
-    where: 'Charleston, four roles',
+    where: 'Charleston',
     roles: [
       {
         title: 'Director of Business Transformation',
@@ -183,10 +183,11 @@ const education = [
   .facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 28px;
+    gap: 4px 18px;
     list-style: none;
     padding: 0;
     margin-top: 20px;
+    font-size: 0.9375rem;
     color: var(--soft);
   }
   .facts a { color: var(--ink); }
@@ -196,7 +197,7 @@ const education = [
   .getbtn {
     display: inline-block;
     padding: 9px 18px;
-    border: 2px solid var(--ink);
+    border: 1px solid var(--ink);
     border-radius: 0;
     background: #fff;
     color: var(--ink);
@@ -209,11 +210,13 @@ const education = [
   .section.first { margin-top: 0; }
 
   /* the timetable: dates in a narrow column, the job hanging off a heavy rule */
-  .jobs { border-top: 2px solid var(--ink); }
+  .jobs { border-top: 1px solid var(--ink); }
+  /* one date column for the whole page */
+  .rows > li { grid-template-columns: 8.25rem minmax(0, 1fr); }
   .job {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
-    gap: 6px 24px;
+    grid-template-columns: 8.25rem minmax(0, 1fr);
+    gap: 6px 20px;
     padding-block: 22px 26px;
     border-bottom: 1px solid var(--rule);
   }

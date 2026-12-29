@@ -38,7 +38,7 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top wrap">
+    <header class:list={['top', 'wrap', { solo: current === 'home' }]}>
       {current !== 'home' && <a class="name" href="/">Fabio Brocca</a>}
       <nav aria-label="Main">
         <ul>
@@ -55,7 +55,7 @@ const nav = [
 
     <footer class="foot">
       <div class="wrap">
-        <p>Fabio Brocca, {new Date().getFullYear()}</p>
+        <p><a href="/">Fabio Brocca</a>, {new Date().getFullYear()}</p>
         <ul>
           <li><a href="/rss.xml">RSS</a></li>
           <li><a href="https://www.linkedin.com/in/fabiobrocca/" rel="noopener">LinkedIn</a></li>

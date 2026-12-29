@@ -13,10 +13,9 @@ const jobs = [
     company: 'Xeneta',
     title: 'Chief Product Officer',
     proof: 'Team of 40+, ARR growing 30%+ a year, the first agentic AI in freight procurement.',
-    open: true,
     detail: [
-      { text: 'I’m the company’s first CPO. Xeneta is the world’s largest ocean and air freight rate intelligence platform, and my team covers product, UX, product marketing, sales enablement, value engineering and market intelligence.' },
-      { text: 'We put agentic AI into procurement workflows, a first for the freight industry, and launched the industry’s first financial derivatives.' },
+      { text: 'I’m the company’s first CPO. My organization spans six functions across Europe, Asia and the US: product management, UX design, product marketing, sales enablement, value engineering and market intelligence.' },
+      { text: 'Beyond the AI work we launched the industry’s first financial derivatives and expanded into new data products. I sit on the executive team and contribute to company strategy, M&A and board work.' },
     ],
   },
   {
@@ -67,10 +66,10 @@ const jobs = [
     </ul>
 
     <ol class="route" aria-label="Where I have worked from">
-      <li><b>Padua</b><span>Engineering, 2012</span></li>
-      <li><b>Charleston</b><span>MSC, 2013</span></li>
-      <li><b>Seattle</b><span>Amazon, 2020</span></li>
-      <li><b>Oslo</b><span>Xeneta, 2024</span></li>
+      <li><b>Padua</b><code title="UN/LOCODE">IT PDA</code><span>Engineering, 2012</span></li>
+      <li><b>Charleston</b><code title="UN/LOCODE">US CHS</code><span>MSC, 2013</span></li>
+      <li><b>Seattle</b><code title="UN/LOCODE">US SEA</code><span>Amazon, 2020</span></li>
+      <li><b>Oslo</b><code title="UN/LOCODE">NO OSL</code><span>Xeneta, 2024</span></li>
     </ol>
   </section>
 
@@ -78,7 +77,7 @@ const jobs = [
     <h2>Work</h2>
     <div class="jobs">
       {jobs.map((j) => (
-        <details open={j.open}>
+        <details>
           <summary>
             <span class="when">{j.when}</span>
             <div>
@@ -91,7 +90,7 @@ const jobs = [
             {j.detail.map((d) => (
               <>
                 {d.head && <h4>{d.head}</h4>}
-                <p style={d.head ? undefined : 'margin-top:10px'}>{d.text}</p>
+                <p>{d.text}</p>
               </>
             ))}
           </div>
@@ -111,7 +110,7 @@ const jobs = [
             {m.href
               ? <a href={m.href} rel={m.external ? 'noopener' : undefined}>{m.title}</a>
               : <span>{m.title}</span>}
-            <p>{m.kind}{m.source && `, ${m.source}`}</p>
+            <p>{m.kind === 'Keynote' && !m.href ? 'Live keynote' : m.kind}{m.source && `, ${m.source}`}</p>
           </div>
         </li>
       ))}

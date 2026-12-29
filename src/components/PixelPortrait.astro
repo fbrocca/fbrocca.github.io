@@ -6,9 +6,11 @@
 interface Props {
   src?: string;
   size?: number;
+  /** set for pixel-art images so they scale with hard edges */
+  pixelated?: boolean;
   label?: string;
 }
-const { src, size = 72, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
+const { src, size = 72, pixelated = false, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
 
 const colours: Record<string, string> = {
   H: '#2b1d14', // hair
@@ -65,7 +67,7 @@ rows.forEach((row, y) => {
 });
 ---
 {src ? (
-  <img class="portrait" src={src} alt={label} width={size} height={size} />
+  <img class:list={['portrait', { pixelated }]} src={src} alt={label} width={size} height={size} />
 ) : (
   <svg class="portrait" width={size} height={size} viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges" role="img" aria-label={label}>
     {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
@@ -79,7 +81,7 @@ rows.forEach((row, y) => {
     border-radius: 12px;
     border: 1px solid var(--rule);
     background: #dfe7f6;
-    image-rendering: pixelated;
     object-fit: cover;
   }
+  .pixelated { image-rendering: pixelated; }
 </style>

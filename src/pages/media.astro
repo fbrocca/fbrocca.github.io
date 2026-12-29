@@ -27,7 +27,7 @@ for (const item of await getMedia()) {
         <ul class="rows">
           {items.map((m) => (
             <li>
-              <span class="when">{m.kind}</span>
+              <span class="when">{m.kind === 'Keynote' && !m.href ? 'Live keynote' : m.kind}</span>
               <div>
                 <h3>
                   {m.href

@@ -23,9 +23,8 @@ const topics = tags.filter((t) => t !== 'meta' && t !== 'linkedin').map((t) => t
   <div class="page">
     <header class="pagehead">
       <h1>{title}</h1>
-      <p class="lede soft">
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDay(date)}</time>
-        {topics.length > 0 && <><br />{topics.join(', ')}</>}
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDay(date)}</time>{topics.length > 0 && `, ${topics.join(', ')}`}
       </p>
     </header>
 

@@ -9,12 +9,12 @@ const media = (await getMedia()).slice(0, 4);
 
 const jobs = [
   {
-    when: '2024 to now',
+    when: '2024 to present',
     company: 'Xeneta',
     title: 'Chief Product Officer',
-    proof: 'Team of 40+, ARR growing 30%+ a year, the first agentic AI in freight procurement.',
+    proof: 'The company’s first CPO, leading six functions across Europe, Asia and the US.',
     detail: [
-      { text: 'I’m the company’s first CPO. My organization spans six functions across Europe, Asia and the US: product management, UX design, product marketing, sales enablement, value engineering and market intelligence.' },
+      { text: 'My organization covers product management, UX design, product marketing, sales enablement, value engineering and market intelligence.' },
       { text: 'Beyond the AI work we launched the industry’s first financial derivatives and expanded into new data products. I sit on the executive team and contribute to company strategy, M&A and board work.' },
     ],
   },
@@ -24,8 +24,8 @@ const jobs = [
     title: 'Head of Product, Global Transportation Technology',
     proof: '10+ products used by 30,000+ people, and a program that returned $1B+ in 2022.',
     detail: [
-      { head: 'Head of Product, Global Transportation Technology', text: 'I led 10+ products across North America, Europe and APAC, and was worldwide product lead for Supply Chain Configuration Automation, which returned $1B+ in 2022.' },
-      { head: 'Senior Technical Product Manager, Vehicle Telematics', text: 'I built a predictive maintenance product for the largest last-mile fleet in the world, worth $100M+ in net present value.' },
+      { text: 'I led the portfolio across North America, Europe and APAC, and was worldwide product lead for Supply Chain Configuration Automation, the multi-year program optimizing Amazon’s fulfillment network.' },
+      { head: 'Earlier: Senior Technical Product Manager, Vehicle Telematics', text: 'I built a predictive maintenance product for the largest last-mile fleet in the world, worth $100M+ in net present value.' },
     ],
   },
   {
@@ -34,9 +34,9 @@ const jobs = [
     title: 'Director of Business Transformation',
     proof: 'From the export desk to running a region to an automation program saving $50M+ a year.',
     detail: [
-      { head: 'Director of Business Transformation', text: 'I built the company’s first data science and software product teams, ran an automation program that saves $50M+ a year, and set up a 300-engineer technology center in Chennai.' },
-      { head: 'P&L owner, Southeast US', text: 'I was responsible for the results of the largest MSC office in North America and its 350+ employees, reporting to the CEO.' },
-      { head: 'Export desk', text: 'Where I started. I built and led a 17-person export team and founded the MSC Academy, a leadership program that spread to six agencies.' },
+      { text: 'I built the company’s first data science and software product teams, rolled out ERP and CRM platforms across ten countries, and set up a 300-engineer technology center in Chennai.' },
+      { head: 'Earlier: P&L owner, Southeast US', text: 'I was responsible for the results of the largest MSC office in North America and its 350+ employees, reporting to the CEO.' },
+      { head: 'First: the export desk', text: 'Where I started. I built and led a 17-person export team and founded the MSC Academy, a leadership program that spread to six agencies.' },
     ],
   },
 ];
@@ -48,7 +48,7 @@ const jobs = [
 >
   <section class="bio">
     <div class="who">
-      <PixelPortrait />
+      <PixelPortrait size={80} />
       <div>
         <h1>Fabio Brocca</h1>
         <p class="role">Chief Product Officer at Xeneta</p>

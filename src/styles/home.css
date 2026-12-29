@@ -84,10 +84,10 @@
 }
 .jobs .sign::after { transform: rotate(90deg); transition: transform 0.15s; }
 .jobs details[open] .sign::after { transform: none; }
-.jobs .detail { padding: 4px 2.5rem 20px calc(7.5rem + 20px); }
+.jobs details[open] summary { padding-bottom: 8px; }
+.jobs .detail { padding: 0 2.5rem 20px calc(7.5rem + 20px); }
 .jobs .detail p + p { margin-top: 10px; }
 .jobs .detail h4 { margin: 14px 0 0; font-size: 1rem; font-weight: 650; }
-.jobs .detail h4:first-child { margin-top: 2px; }
 .jobs .detail p { max-width: var(--measure); }
 
 .block .rows p { color: var(--soft); }
@@ -104,7 +104,8 @@
   .block { margin-top: 56px; }
   .jobs summary { grid-template-columns: minmax(0, 1fr) 1.25rem; }
   .jobs .when { grid-column: 1 / -1; font-size: 0.9375rem; }
-  .jobs .detail { padding: 2px 0 18px; }
+  .jobs .detail { padding: 0 0 18px; }
+  .who .portrait { width: 72px; height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .jobs .sign::after { transition: none; }

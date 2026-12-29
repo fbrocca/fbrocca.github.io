@@ -247,7 +247,7 @@ const education = [
   .rows .plain { font-weight: 400; }
 
   @media (max-width: 640px) {
-    .job { grid-template-columns: 1fr; }
+    .job, .rows > li { grid-template-columns: 1fr; }
     .job .when { flex-direction: row; flex-wrap: wrap; gap: 0 12px; padding-top: 0; }
     .job h3 { font-size: 1.5rem; }
   }

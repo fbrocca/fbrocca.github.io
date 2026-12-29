@@ -1,42 +1,55 @@
 ---
-// A 16x16 pixel portrait, drawn from the character map below and framed like
-// a chart inset. Edit the rows (one character per pixel) or the colours to
-// change the likeness. To use a real pixel-art image instead, drop it at
+// A 24x24 pixel portrait drawn from the character map below. Edit the rows
+// (one character per pixel) or the colours to change the likeness. To use a
+// real pixel-art or cartoon image instead, drop it at
 // public/images/portrait.png and pass src="/images/portrait.png".
 interface Props {
   src?: string;
+  size?: number;
   label?: string;
 }
-const { src, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
+const { src, size = 72, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
 
 const colours: Record<string, string> = {
   H: '#2b1d14', // hair
-  S: '#e6b48c', // skin
-  s: '#cf9670', // skin, shaded
+  h: '#4a3324', // hair, lit
+  B: '#2b1d14', // brows
+  S: '#e8b990', // skin
+  s: '#d39c74', // skin, shaded
   E: '#14212b', // eyes
-  M: '#9b4a3c', // mouth
+  M: '#a2503f', // mouth
   W: '#ffffff', // shirt
   J: '#1d3c9a', // jacket
 };
 
 const rows = [
-  '................',
-  '.....HHHHHH.....',
-  '....HHHHHHHH....',
-  '...HHHHHHHHHH...',
-  '...HHSSSSSSHH...',
-  '...HSSSSSSSSH...',
-  '...SSESSSSESS...',
-  '..sSSSSSSSSSSs..',
-  '...SSSSssSSSS...',
-  '...SSSSSSSSSS...',
-  '....SSMMMMSS....',
-  '.....SSSSSS.....',
-  '......ssss......',
-  '...JJJWssWJJJ...',
-  '..JJJJJWWJJJJJ..',
-  '.JJJJJJWWJJJJJJ.',
+  '........................',
+  '........HHHHHHHH........',
+  '......HHHHHHHHHHHH......',
+  '.....HHHhhHHHHHHHHH.....',
+  '....HHHhHHHHHHHHHHHH....',
+  '....HHHHHHHHHHHHHHHH....',
+  '....HHHSSSSSSSSSSHHH....',
+  '....HHSSSSSSSSSSSSHH....',
+  '....HSSSSSSSSSSSSSSH....',
+  '....HSBBBBSSSSBBBBSH....',
+  '...sSSSSSSSSSSSSSSSSs...',
+  '...sSSSEESSSSSSEESSSs...',
+  '...sSSSEESSSSSSEESSSs...',
+  '....SSSSSSSssSSSSSSS....',
+  '....SSSSSSSssSSSSSSS....',
+  '....SSSSSSssssSSSSSS....',
+  '.....SSSSSSSSSSSSSS.....',
+  '.....SSSSMMMMMMSSSS.....',
+  '......SSSSSSSSSSSS......',
+  '.......SSSSSSSSSS.......',
+  '.........ssssss.........',
+  '....JJJJJWssssWJJJJJ....',
+  '..JJJJJJJJWssWJJJJJJJJ..',
+  '.JJJJJJJJJJWWJJJJJJJJJJ.',
 ];
+const N = rows.length;
+if (rows.some((r) => r.length !== N)) throw new Error('PixelPortrait: every row must be ' + N + ' characters');
 
 // merge horizontal runs of one colour into single rects
 const rects: { x: number; y: number; w: number; fill: string }[] = [];
@@ -51,25 +64,22 @@ rows.forEach((row, y) => {
   }
 });
 ---
-<div class="plan portrait">
-  {src ? (
-    <img src={src} alt={label} width="160" height="160" />
-  ) : (
-    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label={label}>
-      <rect width="16" height="16" fill="var(--shoal)" />
-      {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
-    </svg>
-  )}
-</div>
+{src ? (
+  <img class="portrait" src={src} alt={label} width={size} height={size} />
+) : (
+  <svg class="portrait" width={size} height={size} viewBox={`0 0 ${N} ${N}`} shape-rendering="crispEdges" role="img" aria-label={label}>
+    {rects.map((r) => <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />)}
+  </svg>
+)}
 
 <style>
-  .portrait img {
+  .portrait {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    flex: none;
+    border-radius: 12px;
+    border: 1px solid var(--rule);
+    background: #dfe7f6;
     image-rendering: pixelated;
-    outline: 1px solid var(--ink);
-    background: var(--shoal);
+    object-fit: cover;
   }
 </style>

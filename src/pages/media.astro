@@ -27,15 +27,14 @@ for (const item of await getMedia()) {
         <ul class="rows">
           {items.map((m) => (
             <li>
-              <span class="when">{m.dateLabel}</span>
+              <span class="when">{m.kind}</span>
               <div>
-                <p class="kind">{m.kind}</p>
                 <h3>
                   {m.href
                     ? <a href={m.href} rel={m.external ? 'noopener' : undefined}>{m.title}</a>
                     : m.title}
                 </h3>
-                {m.source && <p class="soft">{m.source}</p>}
+                <p class="soft">{[m.source, m.dateLabel === String(year) ? '' : m.dateLabel].filter(Boolean).join(', ')}</p>
                 <p>{m.summary}</p>
                 {m.external && m.links.length > 1 && (
                   <ul class="links">

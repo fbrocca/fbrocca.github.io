@@ -12,7 +12,6 @@ const { title, description, current, ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const nav = [
-  { key: 'home', label: 'Home', href: '/' },
   { key: 'resume', label: 'Resume', href: '/resume/' },
   { key: 'media', label: 'Media', href: '/media/' },
   { key: 'projects', label: 'Projects', href: '/projects/' },
@@ -40,7 +39,7 @@ const nav = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top wrap">
-      <a class="name" href="/">Fabio Brocca</a>
+      {current !== 'home' && <a class="name" href="/">Fabio Brocca</a>}
       <nav aria-label="Main">
         <ul>
           {nav.map((n) => (
@@ -56,7 +55,7 @@ const nav = [
 
     <footer class="foot">
       <div class="wrap">
-        <p>Fabio Brocca, {new Date().getFullYear()}. Coastlines from Natural Earth. Not for navigation.</p>
+        <p>Fabio Brocca, {new Date().getFullYear()}</p>
         <ul>
           <li><a href="/rss.xml">RSS</a></li>
           <li><a href="https://www.linkedin.com/in/fabiobrocca/" rel="noopener">LinkedIn</a></li>

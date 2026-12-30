@@ -1,5 +1,5 @@
 ---
-// A 24x24 pixel portrait drawn from the character map below. Edit the rows
+// A 48x48 pixel portrait drawn from the character map below. Edit the rows
 // (one character per pixel) or the colours to change the likeness. To use a
 // real pixel-art or cartoon image instead, drop it at
 // public/images/portrait.png and pass src="/images/portrait.png".
@@ -10,49 +10,85 @@ interface Props {
   pixelated?: boolean;
   label?: string;
 }
-const { src, size = 72, pixelated = false, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
+const { src, size = 96, pixelated = false, label = 'Pixel portrait of Fabio Brocca' } = Astro.props;
 
 const colours: Record<string, string> = {
-  H: '#1c1512', // hair, swept back
-  h: '#3b2f2b', // hair, lit
-  f: '#4a3d38', // faded sides
-  B: '#1c1512', // brows
-  D: '#241a17', // beard
-  S: '#e3a981', // skin
-  s: '#cb8d66', // skin, shaded
-  E: '#14212b', // eyes
-  T: '#ffffff', // smile
-  M: '#8f3f38', // lower lip
+  K: '#120d0b', // hair, deepest
+  H: '#231a16', // hair
+  h: '#43342d', // hair, lit
+  g: '#6b574c', // hair, shine
+  f: '#3a2e29', // faded sides
+  B: '#17100e', // brows and lashes
+  D: '#1e1512', // beard
+  d: '#33261f', // beard, lit
+  e: '#0f0a09', // beard, deep
+  L: '#f4c9a2', // skin, light
+  S: '#e6ac82', // skin
+  s: '#cf8f66', // skin, shade
+  r: '#b6744f', // skin, deep shade
+  P: '#e39a86', // cheek
+  O: '#ffffff', // eye white, teeth
+  t: '#e3e6ea', // teeth, shade
+  I: '#2a1a12', // iris
+  M: '#8a3a35', // lip
+  m: '#5a1f1f', // mouth
   W: '#ffffff', // shirt
-  J: '#6d2a35', // jacket
-  j: '#521f28', // lapel
+  w: '#d5dbe6', // shirt, shade
+  J: '#7a2f3b', // jacket
+  j: '#5a2029', // jacket, shade
+  q: '#96414d', // jacket, lit
+  k: '#3f151c', // lapel
 };
 
 const rows = [
-  '........................',
-  '.........HHHHHHH........',
-  '.......HHHHhhHHHHH......',
-  '......HHHhhHHHHHHHH.....',
-  '.....HHHhHHHHHHHHHHH....',
-  '.....HHHHHHHHHHHHHHH....',
-  '.....fHHSSSSSSSSSHHf....',
-  '.....fHSSSSSSSSSSSHf....',
-  '.....fSBBBSSSSSBBBSf....',
-  '.....fSSSSSSSSSSSSSf....',
-  '.....sSSEESSSSSEESSs....',
-  '.....sSSSSSSsSSSSSSs....',
-  '......DDSSSSsSSSSDD.....',
-  '......DDDSDDDDDSDDD.....',
-  '......DDDTTTTTTTDDD.....',
-  '......DDDDMMMMMDDDD.....',
-  '......DDDDDDDDDDDDD.....',
-  '.......DDDDDDDDDDD......',
-  '........DDDDDDDDD.......',
-  '.........DDDDDDD........',
-  '.....JJJWWWsssWWWJJJ....',
-  '...JJJJJJWWsssWWJJJJJJ..',
-  '.JJJJJJJJJWWWWWJJJJJJJJ.',
-  'JJJJJJJJJJjWWWjJJJJJJJJJ',
+  '................................................',
+  '................................................',
+  '................................................',
+  '...................KKKKKKKKKKK..................',
+  '.................KKHHhhhhhhHHKKK................',
+  '...............KKHggggHHHHHHHHKKKK..............',
+  '..............KHhggHHHHhhhHHKKHHKKK.............',
+  '.............KHhhHHgghhhHhhHHHKKHKKK............',
+  '.............KHHHHggHHHHHHHKKHHKKHHK............',
+  '.............KHHHhhHHhhhhhHHKKKHKHHK............',
+  '.............KHHHhHhhHHHHHHHHHKHHHHK............',
+  '.............KHHHHhhHHhhhHHHHHKKHHHK............',
+  '.............KHHHHHHHhhHHHHHHHHHHHHK............',
+  '..............KHHHHHHHHHHHHHHHHHHKK.............',
+  '..............fsSSSSSssssssssssssf..............',
+  '..............fSLLLLLLLLLLSSSSSssf..............',
+  '..............fSSBBBBLLLLSSBBBBBsf..............',
+  '.............ffSBBBBBBSSSSBBBBBBsff.............',
+  '.............ffBSSSSSSSSSSSSSSSsBff.............',
+  '.............ffSSBBBBSSsSSBBBBSssff.............',
+  '.............ffsBOIIOSSsSSOIIOBrsff.............',
+  '............SDsSSsssSSLSsSSsssSsrDDS............',
+  '...........SSDDsSSSSSSLSsSSSSSSrsDDSS...........',
+  '...........SsDDDPPPSSSLLsSSSPPPsDDDrS...........',
+  '...........SsDDDSPPSSsLLSsSSPPSsDDDrS...........',
+  '...........SSDDsdSSSSrsSsrSSSSSrDDDSS...........',
+  '............SddDsDSDDSrrrSSDDSrDDDDS............',
+  '.............DDdDDDDDDDDDDDDDDDDDDD.............',
+  '.............DdDDDDdDDDDDDDdDDDDDDD.............',
+  '.............edDdDDmOOOOOOOOmDDDDDe.............',
+  '..............DdDDDMOtOtOtOtMDDeee..............',
+  '..............DDDDDDMmmmmmmMDDDeee..............',
+  '..............eDddDDDMMMMMMDDDDeee..............',
+  '...............eDDDDDDddddDDDDDee...............',
+  '................eddDDDDDDDDDdDDe................',
+  '.................eDDDdDdDDDDDDe.................',
+  '..................eeeeeeeeeeee..................',
+  '...............WWWWeeeeeeeeeeWWWW...............',
+  '................kWWwWsseessWwWWk................',
+  '.............qqqjkwWwsssssswWWkkkJJ.............',
+  '...........qqJJJjkwWWWssssWWWWkkJJJJJ...........',
+  '........qqqJJJJJjjkwWWWssWWWWkkkJJJJJJJJ........',
+  '......qqJJJJJJJJJjkwWWWWwWWWWkkJJJJJJJJJJJ......',
+  '....qqJJJJJJJJJJJJjkwWWWwWWWkkJJJJJJJJJJJJJJ....',
+  '.jjjjJJJJJJJJJJJJJjkwWWWwWWWkkJJJJJJJJJJJjjjjjj.',
+  'jjjjjJJJJJJJJJJJJJJjkwWWwWWkkJJJJJJJJJJJJjjjjjjj',
+  'jjjjjJJJJJJJJJJJJJJjjWWWwWWkkJJJJJJJJJJJJjjjjjjj',
+  'jjjjjJJJJJJJJJJJJJJJjkwWwWkkJJJJJJJJJJJJJjjjjjjj',
 ];
 const N = rows.length;
 if (rows.some((r) => r.length !== N)) throw new Error('PixelPortrait: every row must be ' + N + ' characters');

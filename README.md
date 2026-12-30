@@ -61,7 +61,7 @@ print stylesheet.
 
 ## The pixel portrait
 
-The portrait on the home page is drawn from a 24 by 24 character map in
+The portrait on the home page is drawn from a 48 by 48 character map in
 `src/components/PixelPortrait.astro`: one character per pixel, with the
 colours listed above it. Edit the rows to change the likeness, or drop a
 pixel-art image at `public/images/portrait.png` and pass
